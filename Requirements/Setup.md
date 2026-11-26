@@ -47,10 +47,13 @@ Domain `tf-strategy.de` und Postfach liegen bereits bei **Strato** und bleiben d
 
 ## 5. Kontakt
 
-- Kontaktseite: geschäftliche E-Mail + LinkedIn
-- CTA "Erstgespräch vereinbaren": **Outbound-Link auf Calendly** als Button
-  (kein Embed, kein Script, kein Cookie-Consent – nur Erwähnung in der Datenschutzerklärung)
-- Kein Kontaktformular, kein selbst gehostetes Buchungssystem
+Geändert durch Content V1.0 (@Design.md, Abschnitt 06):
+
+- Kontaktseite: E-Mail `asja.wefelnberg@tf-strategy.de`, LinkedIn, Standort Köln
+- Primär-CTA: **"E-Mail schreiben"** als `mailto`-Link
+- **Kein Kontaktformular und kein Terminbuchungssystem.** Die frühere Entscheidung für einen
+  Calendly-Button ist damit hinfällig – Calendly ist aus dem Prototyp entfernt.
+  Folge: kein externer Drittanbieter, kein Hinweis darauf in der Datenschutzerklärung nötig.
 
 ## 5a. Abweichungen vom Design-Briefing
 
@@ -63,10 +66,24 @@ Drei bewusste Abweichungen von @Design.md, jeweils mit Begründung:
 2. **Soft Lilac nicht als Sektionsfläche.** `#F6EEFD` ist die Schriftfarbe des Logos und wird
    genau so eingesetzt: als Textton auf dunklen Flächen. Helle Bänder nutzen stattdessen das
    abgeleitete Neutral `#F3F3F1`.
-3. **Kompakte Startseite statt acht voller Sektionen.** Das Briefing listet acht Sections
+3. **Kompakte Startseite statt acht voller Sektionen.** Das Briefing listet die Sections
    untereinander. Umgesetzt werden alle Inhalte, aber verdichtet:
-   Kennzahlen als schmales Band, Expertise im 2×2-Raster, Herausforderungen zweispaltig,
-   About und Kontakt in einer Sektion. Anforderung: keine Endlos-Scrollseite.
+   Kennzahlen als schmales Band, Beratungsschwerpunkte im 2×2-Raster, Ausgangssituationen
+   zweispaltig, Kontakt als Abschlussband. Anforderung: keine Endlos-Scrollseite.
+   Deckt sich mit Content V1.0: "Keine übermäßig langen Textblöcke auf der Startseite."
+
+## 5b. Durch Content V1.0 geänderte Festlegungen
+
+| Thema | Vorher | Jetzt |
+|---|---|---|
+| Terminbuchung | Calendly-Button als Primär-CTA | entfällt, `mailto` als Primär-CTA |
+| E-Mail | noch offen | `asja.wefelnberg@tf-strategy.de` |
+| Referenzen | Übersicht + Detailseiten | nur Übersicht mit fünf Projekten; Detailvorlage bleibt unverlinkt erhalten |
+| Insights | Übersicht + Artikel + Filter | nur Übersicht; Entwürfe nicht öffentlich, keine Filter bis genug Inhalte da sind |
+| Filter Referenzen | Branchen-Chips | entfernt, bei fünf Projekten unnötig |
+| Beratungsfelder | englische Titel | deutsche Titel laut V1.0 |
+| Sichtbarkeit | – | Website bis auf Weiteres als nicht öffentlicher Entwicklungsprototyp, `noindex, nofollow` |
+
 
 ## 6. Vorgehen
 
@@ -89,11 +106,11 @@ Echter Content kommt später über das CMS.
 |---|---|---|
 | 1 | Impressumsdaten: Anschrift, USt-IdNr./Steuernummer, Berufsbezeichnung, Verantwortlicher nach § 5 DDG | **Go-Live** |
 | 2 | Inhaltliche Freigabe der Datenschutzerklärung (Hetzner als Auftragsverarbeiter, Server-Logs, Calendly-Verlinkung) | **Go-Live** |
-| 3 | Calendly-Link (öffentliche URL des Erstgespräch-Termintyps) | Primär-CTA |
-| 4 | GitHub-Account der Beraterin für den CMS-Login | CMS-Nutzung |
-| 5 | Logo als Vektordatei + Porträtfoto (vorhanden, noch zu übergeben) | Design-Finalisierung |
-| 6 | Strato-Zugang zur DNS-Verwaltung (A-Record-Änderung) | DNS-Umstellung |
-| 7 | Freigabe der anonymisierten Case Studies, sobald echte Inhalte folgen | Referenzseite |
+| 3 | GitHub-Account der Beraterin für den CMS-Login | CMS-Nutzung |
+| 4 | Logo als Vektordatei + persönliches Businessfoto | Design-Finalisierung |
+| 5 | Strato-Zugang zur DNS-Verwaltung (A-Record-Änderung) | DNS-Umstellung |
+| 6 | Freigabe der Referenzdarstellung, insbesondere der 5-Mio-Euro-Angabe beim DAX-Projekt | Referenzseite |
+| 7 | PDF „Aktuelles Beratungsprofil“ (optionaler Download) | Über mich |
 | 8 | Verantwortung für Server-Patches und Backups langfristig klären | Betrieb |
 
 ## 9. Bewusst nicht im MVP

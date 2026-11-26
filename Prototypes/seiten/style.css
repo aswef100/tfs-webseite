@@ -373,3 +373,85 @@ body{padding-bottom:2rem}
   .about__photo{max-width:320px}
   .impact__inner{gap:var(--s-4)}
 }
+
+/* ===================================================================
+   CONTENT V1.0 – ergänzende Komponenten
+   =================================================================== */
+.claim{font-family:var(--font-ui);font-size:var(--step--1);font-weight:600;
+  letter-spacing:.06em;color:var(--graphite);display:flex;flex-wrap:wrap;gap:.6rem;
+  margin:0 0 var(--s-4)}
+.claim span{display:flex;align-items:center;gap:.6rem}
+.claim span:not(:last-child)::after{content:"";width:5px;height:5px;background:var(--yellow)}
+.band--dark .claim,.band--graphite .claim{color:var(--on-dark-muted)}
+
+.note-inline{max-width:60ch;color:var(--graphite);font-size:var(--step-0);
+  margin-top:var(--s-4);padding-top:var(--s-3);border-top:1px solid var(--rule)}
+
+/* Beratungsansatz: fünf Dimensionen */
+.approach__text{grid-column:1/span 6}
+.approach__visual{grid-column:8/span 5;align-self:center}
+.dimensions{width:100%;height:auto}
+.dimensions circle.ring{fill:none;stroke:var(--rule-dark);stroke-width:1.2}
+.dimensions circle.node{fill:var(--carbon);stroke:var(--yellow-bright);stroke-width:1.6}
+.dimensions line{stroke:var(--rule-dark);stroke-width:1}
+.dimensions text{font-family:var(--font-ui);font-size:13px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;fill:var(--lilac)}
+
+/* Insights: Leerzustand bis zur ersten Veröffentlichung */
+.empty-state{grid-column:1/span 12;border:1px dashed var(--rule);padding:var(--s-5);
+  text-align:center;color:var(--ink-muted)}
+.empty-state strong{display:block;font-family:var(--font-display);font-size:var(--step-2);
+  font-weight:500;color:var(--ink);margin-bottom:.5rem}
+.band--graphite .empty-state{border-color:var(--rule-dark);color:var(--on-dark-muted)}
+.band--graphite .empty-state strong{color:var(--lilac)}
+
+.category{grid-column:span 4;border-top:2px solid var(--yellow);padding-top:var(--s-3)}
+.category h3{font-size:var(--step-2);margin-bottom:.4rem}
+.category p{margin:0;color:var(--graphite);font-size:var(--step-0)}
+
+/* Referenzprojekte (ohne Detailseiten) */
+.ref{grid-column:1/span 12;display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4) var(--s-5);
+  padding-block:var(--s-5);border-top:1px solid var(--rule)}
+.ref__head h2{font-size:var(--step-3);margin-bottom:var(--s-3);max-width:24ch}
+.ref__meta{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-bottom:var(--s-3)}
+.ref__meta div{display:flex;flex-direction:column;gap:.2rem}
+.ref__meta dt{font-family:var(--font-ui);font-size:.68rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-muted)}
+.ref__meta dd{margin:0;font-size:var(--step-0);color:var(--graphite)}
+.ref__head p{margin:0;color:var(--graphite);max-width:52ch}
+.ref__body h3{font-family:var(--font-ui);font-size:.72rem;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-muted);margin-bottom:var(--s-2)}
+.ref__body ul{margin:0;padding:0;list-style:none}
+.ref__body li{display:flex;gap:.7rem;padding-block:.5rem;border-top:1px solid var(--rule);
+  font-size:var(--step-0);color:var(--graphite)}
+.ref__body li::before{content:"";width:6px;height:6px;background:var(--yellow);flex:none;margin-top:.5rem}
+.ref__note{font-size:var(--step--1);color:var(--ink-muted);margin-top:var(--s-2);font-style:italic}
+
+.notice{grid-column:1/span 12;background:var(--surface-quiet);border-left:4px solid var(--yellow);
+  padding:var(--s-3) var(--s-4);margin-bottom:var(--s-4);font-size:var(--step-0);
+  color:var(--graphite);max-width:none}
+.notice p{margin:0;max-width:78ch}
+
+/* Zusammenarbeit + Methoden */
+.collab{grid-column:span 6;display:grid;grid-template-columns:2.6rem 1fr;gap:var(--s-3);
+  padding-block:var(--s-3);border-top:1px solid var(--rule)}
+.collab__no{font-family:var(--font-ui);font-size:var(--step--1);font-weight:600;color:var(--ink-muted)}
+.collab h3{font-size:var(--step-1);margin-bottom:.35rem}
+.collab p{margin:0;color:var(--graphite);font-size:var(--step-0);max-width:46ch}
+.tech{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:var(--s-3)}
+.tech span{font-family:var(--font-ui);font-size:var(--step--1);font-weight:500;
+  padding:.4rem .9rem;border:1px solid var(--rule);color:var(--graphite)}
+
+/* Qualifikationen */
+.quals{grid-column:1/span 12;margin:0;padding:0;list-style:none;
+  display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s-5)}
+.quals li{display:flex;gap:.7rem;padding-block:.65rem;border-top:1px solid var(--rule);
+  font-size:var(--step-0);color:var(--graphite)}
+.quals li::before{content:"";width:6px;height:6px;background:var(--yellow);flex:none;margin-top:.55rem}
+
+@media (max-width:980px){
+  .approach__text,.approach__visual,.ref,.collab,.category{grid-column:1/-1}
+  .ref{grid-template-columns:1fr}
+  .quals{grid-template-columns:1fr}
+  .approach__visual{margin-top:var(--s-4)}
+}

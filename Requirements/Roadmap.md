@@ -14,7 +14,6 @@ und nicht per Screenshot. Die Produktions-DNS-Umstellung ist bewusst der letzte 
 - [ ] 0.1 Logo als **Vektordatei** (SVG bevorzugt, sonst AI/EPS/PDF) – liegt bisher nur als JPEG mit eingebranntem Hintergrund vor
 - [ ] 0.1b Name der im Logo verwendeten Schrift erfragen (für den exakten Nachbau der Wortmarke)
 - [ ] 0.2 Porträtfoto in hoher Auflösung erhalten (mind. 2000 px Breite, möglichst freigestellt oder mit ruhigem Hintergrund)
-- [ ] 0.3 Calendly-Link des Erstgespräch-Termintyps erhalten
 - [ ] 0.4 Geschäftliche E-Mail-Adresse bestätigen (Postfach liegt bei Strato)
 - [ ] 0.5 Impressumsdaten anfordern: Anschrift, USt-IdNr. oder Steuernummer, Berufsbezeichnung, Verantwortlicher nach § 5 DDG
 - [ ] 0.6 GitHub-Account der Beraterin anlegen bzw. erfragen (für CMS-Login)
@@ -42,9 +41,13 @@ Umsetzung als eigenständige HTML-Dateien ohne Repo, Build oder Server.
       Neue Anforderung: keine Endlos-Scrollseite. Maßnahmen siehe @Setup.md, Abschnitt 5a
 - [x] 0.5.8 Klickbarer Prototyp aller Seiten unter @../Prototypes/seiten/ –
       gemeinsames `style.css` als Designsystem-Vorlage, Seiten per `_generate.py` erzeugt.
-      Enthält: Startseite, Leistungen, Referenzen + Detailvorlage, Insights + Artikelvorlage,
-      Über mich, Kontakt. Damit sind Phase 2 und Phase 5 inhaltlich vorweggenommen –
-      in Astro bleibt die Überführung in Layout, Komponenten und Content Collections.
+      Enthält: Startseite, Leistungen, Referenzen, Insights, Über mich, Kontakt.
+      Damit sind Phase 2 und Phase 5 inhaltlich vorweggenommen – in Astro bleibt die
+      Überführung in Layout, Komponenten und Content Collections.
+- [x] 0.5.9 **Content V1.0 aus @Design.md vollständig eingearbeitet.** Geänderte Festlegungen
+      siehe @Setup.md, Abschnitt 5b. Wegfall: Calendly, Referenz-Detailseiten, Filter.
+      Neu: Sektion „Mein Beratungsansatz – Beyond processes.“ mit Fünf-Dimensionen-Grafik,
+      Möglichkeiten der Zusammenarbeit, Methoden und Technologien, echte Vita und Qualifikationen.
 - [ ] 0.5.6 Gewählte Tokens und Komponentengrenzen nach `src/styles/tokens.css` übernehmen
 
 ### Erkenntnisse aus dem Logo (`Assets/Logo.jpeg`)

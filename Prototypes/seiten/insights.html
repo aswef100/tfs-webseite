@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insights – True Flow Strategy</title>
-<meta name="description" content="Fachartikel, Executive Papers und BPM-Frameworks aus der Beratungspraxis.">
-<meta name="robots" content="noindex">
-<!-- PROTOTYP: Schriften vom CDN, Produktion lokal gehostet (Roadmap 1.6) -->
+<meta name="description" content="Fachartikel, Executive Papers und Methoden rund um strategisches Prozessmanagement.">
+<!-- Entwicklungsprototyp: nicht öffentlich (Design.md, Hinweise zur Umsetzung) -->
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
@@ -30,89 +30,87 @@
   <div class="shell grid">
     <div class="page-hero__text">
       <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Insights</span></p>
-      <h1>Fachartikel, Papers und <em>Frameworks.</em></h1>
-      <p class="lede">Gedanken und Werkzeuge aus der Beratungspraxis – zum Lesen und zum Mitnehmen.</p>
+      <h1>Wissen und <em>Perspektiven.</em></h1>
+      <p class="lede">Fachartikel, Methoden und Impulse rund um strategisches Prozessmanagement,
+      Organisationsentwicklung und Transformation.</p>
+    </div>
+    <div class="page-hero__aside">
+      <p style="margin:0;color:var(--graphite)">Raum für eigene fachliche Perspektiven, Erfahrungen
+      aus der Beratungspraxis und praxisorientierte Arbeitshilfen.</p>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="shell grid">
-    <!-- PLATZHALTER: Beispieltitel, noch keine echten Publikationen -->
-    <article class="feature">
-      <div>
-        <p class="eyebrow">Executive Paper</p>
-        <h2>Prozessarchitektur als <em>Führungsinstrument.</em></h2>
-        <p class="lede" style="margin-bottom:var(--s-4)">Warum die Struktur der Prozesslandschaft
-        eine Führungsentscheidung ist und nicht an die Methodenebene delegiert werden kann.</p>
-        <a class="btn btn--primary" href="insight-artikel.html">Lesen <span class="btn__arrow">&rarr;</span></a>
-      </div>
-      <div class="feature__visual">
-        <svg viewBox="0 0 400 300" aria-hidden="true">
-          <g fill="none" stroke="#4A4C4A" stroke-width="1.2">
-            <path d="M20 60 C 140 60, 120 150, 240 150 L 380 150"/>
-            <path d="M20 120 C 160 120, 140 210, 240 210 L 380 210"/>
-            <path d="M20 240 C 120 240, 180 90, 240 90 L 380 90"/>
-          </g>
-          <circle cx="240" cy="150" r="78" fill="none" stroke="#FFEE32" stroke-width="1.6"/>
-        </svg>
-      </div>
-    </article>
-
-    <div class="filters">
-      <button class="chip" aria-pressed="true">Alle</button>
-      <button class="chip" aria-pressed="false">Artikel</button>
-      <button class="chip" aria-pressed="false">Executive Paper</button>
-      <button class="chip" aria-pressed="false">Framework</button>
-      <button class="chip" aria-pressed="false">Download</button>
+    <div class="ex__head">
+      <p class="eyebrow">Content-Kategorien</p>
     </div>
-    <a class="ins-row" href="insight-artikel.html">
-      <span class="ins-row__date">März 2026</span>
-      <h3>Prozessarchitektur als Führungsinstrument</h3>
-      <span class="ins-row__type">Executive Paper</span>
-      <span class="ins-row__arrow">&rarr;</span>
-    </a>
-    <a class="ins-row" href="insight-artikel.html">
-      <span class="ins-row__date">Februar 2026</span>
-      <h3>Warum Process Ownership in der Praxis scheitert</h3>
-      <span class="ins-row__type">Artikel</span>
-      <span class="ins-row__arrow">&rarr;</span>
-    </a>
-    <a class="ins-row" href="insight-artikel.html">
-      <span class="ins-row__date">Januar 2026</span>
-      <h3>BPM Reality Check – Standortbestimmung in fünf Dimensionen</h3>
-      <span class="ins-row__type">Framework · PDF</span>
-      <span class="ins-row__arrow">&rarr;</span>
-    </a>
-    <a class="ins-row" href="insight-artikel.html">
-      <span class="ins-row__date">Dezember 2025</span>
-      <h3>Prozessmanagement ohne steuernde Wirkung</h3>
-      <span class="ins-row__type">Artikel</span>
-      <span class="ins-row__arrow">&rarr;</span>
-    </a>
-    <a class="ins-row" href="insight-artikel.html">
-      <span class="ins-row__date">November 2025</span>
-      <h3>Vom Dokumentieren zum Steuern</h3>
-      <span class="ins-row__type">Executive Paper · PDF</span>
-      <span class="ins-row__arrow">&rarr;</span>
-    </a>
+    <div class="category"><h3>Fachartikel</h3>
+      <p>Perspektiven und Impulse aus der Beratungspraxis.</p></div>
+    <div class="category"><h3>Executive Papers &amp; Whitepaper</h3>
+      <p>Vertiefende Ausarbeitungen für Entscheiderinnen und Entscheider.</p></div>
+    <div class="category"><h3>Methoden &amp; Tools</h3>
+      <p>Praxisorientierte Arbeitshilfen und Leitfäden.</p></div>
+  </div>
+</section>
+
+<section class="band band--quiet">
+  <div class="shell grid">
+    <!-- Veröffentlichte Beiträge erscheinen hier. Noch ist keiner freigegeben.
+         ENTWÜRFE (Design.md, 05) – bewusst NICHT öffentlich gerendert:
+         - DRAFT  Strengthening Process Ownership (Executive Paper)
+                  Wie muss eine Organisation gestaltet sein, damit Prozessverantwortung
+                  tatsächlich wirksam werden kann?
+         - DRAFT  BPM Quickstart (Methoden & Tools) – Status: In Entwicklung
+         - IDEE   1.000 dokumentierte Prozesse – und trotzdem keine Transparenz
+         - IDEE   Process Owner ohne Mandat
+         - IDEE   Die Renaissance des Prozessmanagements durch KI und Automatisierung
+         - IDEE   Wie viel Prozessmanagement braucht eine Organisation wirklich?
+         Filterfunktionen folgen erst bei einer größeren Anzahl veröffentlichter Inhalte. -->
+    <div class="empty-state">
+      <strong>Die ersten Beiträge erscheinen in Kürze.</strong>
+      Inhalte werden erst nach Fertigstellung und Freigabe veröffentlicht.
+    </div>
   </div>
 </section>
 <section class="cta-band">
   <div class="shell cta-band__inner">
-    <h2>What&rsquo;s your <em>next step?</em></h2>
-    <!-- Verlinkt später auf Calendly (Setup.md, Abschnitt 5) -->
-    <a class="btn btn--primary" href="kontakt.html">Erstgespräch vereinbaren <span class="btn__arrow">&rarr;</span></a>
-    <a class="btn btn--onDark" href="kontakt.html">E-Mail schreiben</a>
+    <div style="margin-right:auto;max-width:34ch">
+      <h2 style="margin-bottom:var(--s-2)">Lassen Sie uns ins Gespräch kommen.</h2>
+      <p class="lede" style="margin:0">Ich freue mich auf einen Austausch über Ihre Ausgangssituation und eine mögliche Zusammenarbeit.</p>
+    </div>
+    <a class="btn btn--primary" href="kontakt.html">Kontakt aufnehmen <span class="btn__arrow">&rarr;</span></a>
   </div>
 </section></main>
 <footer class="site-footer">
-  <div class="shell site-footer__inner">
-    <span>&copy; 2026 True Flow Strategy &middot; Asja Wefelnberg</span>
-    <nav><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">LinkedIn</a></nav>
+  <div class="shell">
+    <div class="site-footer__inner" style="align-items:flex-start;padding-bottom:var(--s-4)">
+      <div style="max-width:30ch">
+        <span class="wordmark__text" style="font-size:1.05rem">True <em>flow</em> <small>strategy</small></span>
+        <p style="margin:.6rem 0 0;font-size:var(--step--1)">Strategisches Business Process
+        Management &amp; Transformation</p>
+        <p style="margin:.3rem 0 0;font-family:var(--font-display);font-style:italic;
+        font-size:var(--step-1);color:var(--lilac)">Turning complexity into clarity.</p>
+      </div>
+      <nav style="flex-direction:column;gap:.5rem">
+        <a href="leistungen.html">Leistungen</a><a href="referenzen.html">Referenzen</a>
+        <a href="insights.html">Insights</a><a href="ueber-mich.html">Über mich</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+      <nav style="flex-direction:column;gap:.5rem">
+        <!-- Rechtliche Seiten technisch vorbereitet, Inhalte folgen (Design.md, 07) -->
+        <a href="#">Impressum</a><a href="#">Datenschutz</a>
+        <a href="https://www.linkedin.com/in/asjawefelnberg/">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="site-footer__inner" style="border-top:1px solid var(--rule-dark);padding-top:var(--s-3)">
+      <span>&copy; 2026 True Flow Strategy &middot; Asja Wefelnberg</span>
+      <span>Köln, Deutschland</span>
+    </div>
   </div>
 </footer>
-<div class="proto-flag">Prototyp · Insights · Übersicht · Platzhalterinhalte</div>
+<div class="proto-flag">Entwicklungsprototyp · Insights · nicht öffentlich</div>
 <script>
 var b=document.querySelector('.burger'),n=document.getElementById('nav');
 b.addEventListener('click',function(){

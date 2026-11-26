@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Erzeugt die Prototyp-Seiten aus gemeinsamem Header/Footer.
-Die Trennung hier entspricht der späteren Astro-Struktur:
-HEAD/HEADER/FOOTER = BaseLayout, die BODIES = src/pages/*.astro"""
+"""Erzeugt die Prototyp-Seiten. Inhalte: Design.md (Content V1.0).
+Struktur entspricht der späteren Astro-Aufteilung:
+head()/foot() = BaseLayout, BODIES = src/pages/*.astro"""
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
  '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -11,11 +11,12 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 
 NAVITEMS = [("leistungen.html","Leistungen"),("referenzen.html","Referenzen"),
             ("insights.html","Insights"),("ueber-mich.html","Über mich")]
+MAIL = "asja.wefelnberg@tf-strategy.de"
+LINKEDIN = "https://www.linkedin.com/in/asjawefelnberg/"
 
 def head(title, desc, current):
-    nav = "".join(
-        '<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h==current else '', t)
-        for h,t in NAVITEMS)
+    nav = "".join('<a href="%s"%s>%s</a>' % (h,' aria-current="page"' if h==current else '',t)
+                  for h,t in NAVITEMS)
     return f"""<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -23,8 +24,8 @@ def head(title, desc, current):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} – True Flow Strategy</title>
 <meta name="description" content="{desc}">
-<meta name="robots" content="noindex">
-<!-- PROTOTYP: Schriften vom CDN, Produktion lokal gehostet (Roadmap 1.6) -->
+<!-- Entwicklungsprototyp: nicht öffentlich (Design.md, Hinweise zur Umsetzung) -->
+<meta name="robots" content="noindex, nofollow">
 {FONTS}
 <link rel="stylesheet" href="style.css">
 </head>
@@ -43,25 +44,48 @@ def head(title, desc, current):
 </header>
 <main id="main">"""
 
-CTA = """
+def cta(headline, text, label="Kontakt aufnehmen"):
+    return f"""
 <section class="cta-band">
   <div class="shell cta-band__inner">
-    <h2>What&rsquo;s your <em>next step?</em></h2>
-    <!-- Verlinkt später auf Calendly (Setup.md, Abschnitt 5) -->
-    <a class="btn btn--primary" href="kontakt.html">Erstgespräch vereinbaren <span class="btn__arrow">&rarr;</span></a>
-    <a class="btn btn--onDark" href="kontakt.html">E-Mail schreiben</a>
+    <div style="margin-right:auto;max-width:34ch">
+      <h2 style="margin-bottom:var(--s-2)">{headline}</h2>
+      <p class="lede" style="margin:0">{text}</p>
+    </div>
+    <a class="btn btn--primary" href="kontakt.html">{label} <span class="btn__arrow">&rarr;</span></a>
   </div>
 </section>"""
 
 def foot(flag):
     return f"""</main>
 <footer class="site-footer">
-  <div class="shell site-footer__inner">
-    <span>&copy; 2026 True Flow Strategy &middot; Asja Wefelnberg</span>
-    <nav><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">LinkedIn</a></nav>
+  <div class="shell">
+    <div class="site-footer__inner" style="align-items:flex-start;padding-bottom:var(--s-4)">
+      <div style="max-width:30ch">
+        <span class="wordmark__text" style="font-size:1.05rem">True <em>flow</em> <small>strategy</small></span>
+        <p style="margin:.6rem 0 0;font-size:var(--step--1)">Strategisches Business Process
+        Management &amp; Transformation</p>
+        <p style="margin:.3rem 0 0;font-family:var(--font-display);font-style:italic;
+        font-size:var(--step-1);color:var(--lilac)">Turning complexity into clarity.</p>
+      </div>
+      <nav style="flex-direction:column;gap:.5rem">
+        <a href="leistungen.html">Leistungen</a><a href="referenzen.html">Referenzen</a>
+        <a href="insights.html">Insights</a><a href="ueber-mich.html">Über mich</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+      <nav style="flex-direction:column;gap:.5rem">
+        <!-- Rechtliche Seiten technisch vorbereitet, Inhalte folgen (Design.md, 07) -->
+        <a href="#">Impressum</a><a href="#">Datenschutz</a>
+        <a href="{LINKEDIN}">LinkedIn</a>
+      </nav>
+    </div>
+    <div class="site-footer__inner" style="border-top:1px solid var(--rule-dark);padding-top:var(--s-3)">
+      <span>&copy; 2026 True Flow Strategy &middot; Asja Wefelnberg</span>
+      <span>Köln, Deutschland</span>
+    </div>
   </div>
 </footer>
-<div class="proto-flag">Prototyp · {flag} · Platzhalterinhalte</div>
+<div class="proto-flag">Entwicklungsprototyp · {flag} · nicht öffentlich</div>
 <script>
 var b=document.querySelector('.burger'),n=document.getElementById('nav');
 b.addEventListener('click',function(){{
@@ -72,524 +96,34 @@ b.addEventListener('click',function(){{
 </body>
 </html>"""
 
-def page(fn, title, desc, current, body, flag):
-    open(fn,'w').write(head(title,desc,current) + body + CTA + foot(flag))
+def page(fn, title, desc, current, body, flag, ctablock):
+    open(fn,'w').write(head(title,desc,current) + body + ctablock + foot(flag))
     print("  ", fn)
 
-# ===================================================================
-# LEISTUNGEN
-# ===================================================================
-SERVICES = [
- ("01","BPM Strategy &amp; Architecture",
-  "Eine Prozessarchitektur ist kein Diagramm, sondern ein Steuerungsinstrument. Ich entwickle "
-  "die Struktur, die Ihre Prozesslandschaft führbar macht – ausgerichtet an Geschäftszielen "
-  "statt an Modellierungswerkzeugen.",
-  ["Prozesslandkarte und End-to-End-Sicht","BPM-Zielbild und Reifegradmodell",
-   "Auswahl und Einordnung von Werkzeugen","Roadmap für den Aufbau"]),
- ("02","Governance &amp; Process Ownership",
-  "Prozessmanagement wirkt erst, wenn Verantwortung eindeutig ist. Ich etabliere Rollen, "
-  "Gremien und Entscheidungswege, die im Alltag tragen und nicht nur im Handbuch stehen.",
-  ["Rollenmodell und Verantwortungsmatrix","Einführung von Process Ownership",
-   "Gremienstruktur und Eskalationswege","Qualifizierung der Process Owner"]),
- ("03","Process-led Transformation",
-  "Transformationsvorhaben scheitern selten an der Technik. Ich bringe die Prozesssicht in "
-  "Veränderungsprojekte ein, damit Digitalisierung und Reorganisation auf belastbarem Grund stehen.",
-  ["Prozessbasis für Digitalisierungsvorhaben","Begleitung von Reorganisationen",
-   "Schnittstelle zwischen Fachbereich und IT","Change-Begleitung der Prozessarbeit"]),
- ("04","Process Excellence &amp; Optimization",
-  "Verbesserung braucht Messbarkeit. Ich schaffe Transparenz über Leistung und Engstellen und "
-  "verankere einen Verbesserungsrhythmus, der auch nach dem Projekt weiterläuft.",
-  ["Prozessanalyse und Schwachstellenbewertung","Kennzahlen und Prozess-Controlling",
-   "Optimierung einzelner End-to-End-Prozesse","Aufbau kontinuierlicher Verbesserung"]),
-]
-MODULES = [
- ("Einstieg","BPM Reality Check",
-  "Strukturierte Standortbestimmung Ihrer Prozesslandschaft in fünf Dimensionen – mit klarer "
-  "Einschätzung, wo Sie stehen und welche Schritte sich lohnen.",
-  "Für Organisationen, die wissen wollen, wo sie wirklich stehen"),
- ("Aufbau","BPM Quickstart",
-  "Kompakter Aufbau der Grundlagen: Prozesslandkarte, Rollenmodell und erste Governance – "
-  "in einem überschaubaren Zeitraum statt als Großprojekt.",
-  "Für Organisationen ohne etabliertes Prozessmanagement"),
- ("Skalierung","BPM Scale-up",
-  "Weiterentwicklung eines bestehenden Prozessmanagements zu einer tragfähigen, "
-  "unternehmensweiten Struktur mit durchgängiger Steuerung.",
-  "Für Organisationen, deren BPM mit dem Wachstum nicht Schritt hält"),
- ("Verankerung","Strengthening Process Ownership",
-  "Befähigung der Process Owner: Rollenklärung, Handwerkszeug und Begleitung, bis die "
-  "Verantwortung tatsächlich gelebt wird.",
-  "Für Organisationen mit Rollen auf dem Papier, aber ohne Wirkung"),
-]
-body = """
-<section class="page-hero">
-  <div class="shell grid">
-    <div class="page-hero__text">
-      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Leistungen</span></p>
-      <h1>Prozessarbeit, die <em>strategisch wirkt.</em></h1>
-      <p class="lede">Vier Beratungsfelder und vier modulare Angebote – kombinierbar je nachdem,
-      wo Ihre Organisation steht.</p>
-    </div>
-    <div class="page-hero__aside">
-      <a class="btn btn--ghost" href="#module">Zu den modularen Angeboten <span class="btn__arrow">&darr;</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="shell grid">
-"""
-for no, title, text, items in SERVICES:
-    lis = "".join("<li>%s</li>" % i for i in items)
-    body += f"""    <article class="service">
-      <span class="service__no">{no}</span>
-      <div><h2>{title}</h2><p>{text}</p></div>
-      <ul class="service__list">{lis}</ul>
-    </article>
-"""
-body += """  </div>
-</section>
-
-<section class="band band--quiet" id="module">
-  <div class="shell grid">
-    <div class="page-hero__text" style="margin-bottom:var(--s-4)">
-      <p class="eyebrow">Modulare Angebote</p>
-      <h2 style="font-size:var(--step-4)">Klar umrissene <em>Formate.</em></h2>
-      <p class="lede">Jedes Modul hat einen definierten Rahmen und ein klares Ergebnis.</p>
-    </div>
-"""
-for tag, title, text, forwhom in MODULES:
-    body += f"""    <article class="module">
-      <span class="module__tag">{tag}</span>
-      <h3>{title}</h3><p>{text}</p>
-      <p class="module__for">{forwhom}</p>
-    </article>
-"""
-body += """  </div>
-</section>"""
-print("Erzeuge Seiten:")
-page("leistungen.html","Leistungen","Vier Beratungsfelder und modulare Angebote im strategischen Business Process Management.","leistungen.html",body,"Leistungen")
+CTA_STD = cta("Lassen Sie uns ins Gespräch kommen.",
+  "Ich freue mich auf einen Austausch über Ihre Ausgangssituation und eine mögliche Zusammenarbeit.")
 
 # ===================================================================
-# REFERENZEN – Übersicht
-# ===================================================================
-CASES = [
- ("Industrie","Konzernweite Prozessarchitektur",
-  "Aufbau einer End-to-End-Prozesslandkarte als gemeinsame Grundlage für mehrere Standorte."),
- ("Medizintechnik","Governance und Process Ownership",
-  "Einführung eines Rollenmodells mit verbindlichen Verantwortlichkeiten im regulierten Umfeld."),
- ("Telekommunikation","Prozessbasis für Automatisierung",
-  "Strukturierung der Kernprozesse als belastbare Grundlage für nachgelagerte Automatisierung."),
- ("Technologie","BPM-Zielbild für ein wachsendes Unternehmen",
-  "Entwicklung eines Zielbilds, das mit der Organisation mitwachsen kann."),
- ("Industrie","Prozess-Controlling und Kennzahlen",
-  "Aufbau eines Kennzahlensystems, das Prozessleistung sichtbar und steuerbar macht."),
- ("Medizintechnik","Prozesslandschaft nach Reorganisation",
-  "Neuordnung der Prozesslandschaft nach einer strukturellen Veränderung der Organisation."),
-]
-body = """
-<section class="page-hero">
-  <div class="shell grid">
-    <div class="page-hero__text">
-      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Referenzen</span></p>
-      <h1>Ausgewählte <em>Beratungsprojekte.</em></h1>
-      <p class="lede">Alle Projekte sind anonymisiert dargestellt. Inhalte und Ergebnisse werden
-      nur nach Freigabe veröffentlicht.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="shell grid">
-    <div class="filters">
-      <button class="chip" aria-pressed="true">Alle</button>
-      <button class="chip" aria-pressed="false">Industrie</button>
-      <button class="chip" aria-pressed="false">Technologie</button>
-      <button class="chip" aria-pressed="false">Medizintechnik</button>
-      <button class="chip" aria-pressed="false">Telekommunikation</button>
-    </div>
-"""
-for branche, title, text in CASES:
-    body += f"""    <a class="cs-card" href="referenz-detail.html">
-      <span class="cs-card__meta">{branche}</span>
-      <h3>{title}</h3><p>{text}</p>
-      <span class="cs-card__more">Case Study lesen <span class="btn__arrow">&rarr;</span></span>
-    </a>
-"""
-body += """  </div>
-</section>"""
-page("referenzen.html","Referenzen","Anonymisierte Case Studies aus Industrie, Technologie, Medizintechnik und Telekommunikation.","referenzen.html",body,"Referenzen · Übersicht")
-
-# ===================================================================
-# REFERENZ – Detailvorlage (Ausgangssituation / Herausforderung / Ansatz / Ergebnis)
-# ===================================================================
-body = """
-<section class="page-hero">
-  <div class="shell grid">
-    <div class="page-hero__text">
-      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span>
-      <a href="referenzen.html">Referenzen</a> <span>/</span> <span>Case Study</span></p>
-      <p class="eyebrow">Industrie</p>
-      <h1>Konzernweite <em>Prozessarchitektur.</em></h1>
-      <p class="lede">Eine gemeinsame Prozesslandkarte als Grundlage für Steuerung über
-      mehrere Standorte hinweg.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="shell grid">
-    <!-- PLATZHALTER: Eckdaten anonymisiert, vor Veröffentlichung freigeben lassen -->
-    <dl class="facts">
-      <div><dt>Branche</dt><dd>Industrie</dd></div>
-      <div><dt>Organisation</dt><dd>Mehrere Standorte</dd></div>
-      <div><dt>Rolle</dt><dd>Beratung &amp; Konzeption</dd></div>
-      <div><dt>Zeitraum</dt><dd>Mehrere Monate</dd></div>
-    </dl>
-
-    <div class="article-body prose">
-      <h2>Ausgangssituation</h2>
-      <p>Die Prozesslandschaft war über Jahre an mehreren Standorten parallel gewachsen.
-      Jeder Bereich dokumentierte eigenständig, in unterschiedlicher Tiefe und mit
-      unterschiedlichen Begriffen. Eine gemeinsame Sicht auf die Kernprozesse existierte nicht.</p>
-
-      <h2>Herausforderung</h2>
-      <p>Für anstehende Vorhaben fehlte eine belastbare Grundlage: Weder war erkennbar, welche
-      Prozesse standortübergreifend identisch liefen, noch wer für sie verantwortlich war.
-      Entscheidungen wurden auf Annahmen statt auf Transparenz getroffen.</p>
-      <blockquote>Ohne gemeinsames Prozessverständnis verhandelt jede Diskussion zuerst die
-      Begriffe – und erst danach die Sache.</blockquote>
-
-      <h2>Beratungsansatz</h2>
-      <div class="step"><span class="step__no">01</span><div>
-        <h3>Bestandsaufnahme</h3>
-        <p>Erhebung der vorhandenen Dokumentation und Abgleich der tatsächlichen Abläufe
-        über die Standorte hinweg.</p></div></div>
-      <div class="step"><span class="step__no">02</span><div>
-        <h3>Strukturmodell</h3>
-        <p>Entwicklung einer einheitlichen Prozessarchitektur mit klaren Ebenen von der
-        Prozesslandkarte bis zur Detailebene.</p></div></div>
-      <div class="step"><span class="step__no">03</span><div>
-        <h3>Verantwortlichkeiten</h3>
-        <p>Zuordnung von Process Ownership je End-to-End-Prozess und Abstimmung der Rollen
-        mit der Führungsebene.</p></div></div>
-      <div class="step"><span class="step__no">04</span><div>
-        <h3>Verankerung</h3>
-        <p>Übergabe in die Linie mit Pflegeroutine, damit die Architektur nicht erneut
-        auseinanderläuft.</p></div></div>
-
-      <!-- PLATZHALTER: Ergebnisse bewusst qualitativ. Keine Zahlen ohne Freigabe. -->
-      <div class="result">
-        <h2>Ergebnis</h2>
-        <ul>
-          <li>Einheitliche, standortübergreifende Prozesslandkarte als gemeinsame Referenz</li>
-          <li>Eindeutig zugeordnete Verantwortlichkeiten für die End-to-End-Prozesse</li>
-          <li>Belastbare Grundlage für nachfolgende Digitalisierungsvorhaben</li>
-          <li>Etablierte Routine zur Pflege der Architektur in der Linie</li>
-        </ul>
-      </div>
-
-      <nav class="pager">
-        <a href="referenz-detail.html">&larr; Governance und Process Ownership</a>
-        <a href="referenz-detail.html">Prozessbasis für Automatisierung &rarr;</a>
-      </nav>
-    </div>
-  </div>
-</section>"""
-page("referenz-detail.html","Konzernweite Prozessarchitektur","Anonymisierte Case Study: Aufbau einer standortübergreifenden Prozessarchitektur.","referenzen.html",body,"Referenzen · Detailvorlage")
-
-# ===================================================================
-# INSIGHTS – Übersicht
-# ===================================================================
-ARTICLES = [
- ("März 2026","Prozessarchitektur als Führungsinstrument","Executive Paper"),
- ("Februar 2026","Warum Process Ownership in der Praxis scheitert","Artikel"),
- ("Januar 2026","BPM Reality Check – Standortbestimmung in fünf Dimensionen","Framework · PDF"),
- ("Dezember 2025","Prozessmanagement ohne steuernde Wirkung","Artikel"),
- ("November 2025","Vom Dokumentieren zum Steuern","Executive Paper · PDF"),
-]
-body = """
-<section class="page-hero">
-  <div class="shell grid">
-    <div class="page-hero__text">
-      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Insights</span></p>
-      <h1>Fachartikel, Papers und <em>Frameworks.</em></h1>
-      <p class="lede">Gedanken und Werkzeuge aus der Beratungspraxis – zum Lesen und zum Mitnehmen.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="shell grid">
-    <!-- PLATZHALTER: Beispieltitel, noch keine echten Publikationen -->
-    <article class="feature">
-      <div>
-        <p class="eyebrow">Executive Paper</p>
-        <h2>Prozessarchitektur als <em>Führungsinstrument.</em></h2>
-        <p class="lede" style="margin-bottom:var(--s-4)">Warum die Struktur der Prozesslandschaft
-        eine Führungsentscheidung ist und nicht an die Methodenebene delegiert werden kann.</p>
-        <a class="btn btn--primary" href="insight-artikel.html">Lesen <span class="btn__arrow">&rarr;</span></a>
-      </div>
-      <div class="feature__visual">
-        <svg viewBox="0 0 400 300" aria-hidden="true">
-          <g fill="none" stroke="#4A4C4A" stroke-width="1.2">
-            <path d="M20 60 C 140 60, 120 150, 240 150 L 380 150"/>
-            <path d="M20 120 C 160 120, 140 210, 240 210 L 380 210"/>
-            <path d="M20 240 C 120 240, 180 90, 240 90 L 380 90"/>
-          </g>
-          <circle cx="240" cy="150" r="78" fill="none" stroke="#FFEE32" stroke-width="1.6"/>
-        </svg>
-      </div>
-    </article>
-
-    <div class="filters">
-      <button class="chip" aria-pressed="true">Alle</button>
-      <button class="chip" aria-pressed="false">Artikel</button>
-      <button class="chip" aria-pressed="false">Executive Paper</button>
-      <button class="chip" aria-pressed="false">Framework</button>
-      <button class="chip" aria-pressed="false">Download</button>
-    </div>
-"""
-for date, title, typ in ARTICLES:
-    body += f"""    <a class="ins-row" href="insight-artikel.html">
-      <span class="ins-row__date">{date}</span>
-      <h3>{title}</h3>
-      <span class="ins-row__type">{typ}</span>
-      <span class="ins-row__arrow">&rarr;</span>
-    </a>
-"""
-body += """  </div>
-</section>"""
-page("insights.html","Insights","Fachartikel, Executive Papers und BPM-Frameworks aus der Beratungspraxis.","insights.html",body,"Insights · Übersicht")
-
-# ===================================================================
-# INSIGHTS – Artikelvorlage
-# ===================================================================
-body = """
-<section class="page-hero">
-  <div class="shell grid">
-    <div class="article-head">
-      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span>
-      <a href="insights.html">Insights</a> <span>/</span> <span>Executive Paper</span></p>
-      <h1>Prozessarchitektur als <em>Führungsinstrument.</em></h1>
-      <div class="article-meta" style="margin-top:var(--s-3)">
-        <span>März 2026</span><span>Executive Paper</span><span>8 Minuten Lesezeit</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="shell grid">
-    <div class="article-body prose">
-      <!-- PLATZHALTER: Beispieltext zur Darstellung der Artikelvorlage -->
-      <p><strong>Prozessarchitektur wird in vielen Organisationen als Methodenthema behandelt.
-      Das ist der erste Fehler.</strong> Wer die Struktur der eigenen Prozesslandschaft festlegt,
-      entscheidet darüber, worüber im Unternehmen überhaupt gesteuert werden kann.</p>
-
-      <h2>Struktur ist eine Entscheidung, keine Dokumentation</h2>
-      <p>Die Frage, welche Prozesse als End-to-End-Prozesse gelten, bestimmt, an welchen Stellen
-      Verantwortung entsteht. Sie entscheidet darüber, welche Schnittstellen sichtbar werden und
-      welche in der Organisation unsichtbar bleiben.</p>
-      <blockquote>Eine Prozesslandkarte zeigt nicht, wie ein Unternehmen arbeitet.
-      Sie zeigt, worüber es bereit ist zu sprechen.</blockquote>
-
-      <h2>Drei Merkmale einer tragfähigen Architektur</h2>
-      <ul>
-        <li><strong>Eindeutigkeit:</strong> Jeder Prozess hat genau eine Verortung in der Struktur.</li>
-        <li><strong>Anschlussfähigkeit:</strong> Die Ebenen passen zur Steuerungslogik der Organisation.</li>
-        <li><strong>Pflegbarkeit:</strong> Die Struktur überlebt den Weggang einzelner Personen.</li>
-      </ul>
-
-      <h3>Was das für die Führungsebene bedeutet</h3>
-      <p>Die Architekturentscheidung lässt sich nicht delegieren, ohne die Steuerungswirkung
-      mit zu delegieren. Führung muss definieren, welche Wirkung Prozessmanagement entfalten soll –
-      alles Weitere folgt daraus.</p>
-
-      <div class="download">
-        <div>
-          <strong>Executive Paper als PDF</strong>
-          <span>12 Seiten · 1,4 MB · kein Download-Formular</span>
-        </div>
-        <a class="btn btn--primary" href="#">PDF herunterladen <span class="btn__arrow">&darr;</span></a>
-      </div>
-
-      <div class="author-box">
-        <div class="avatar"></div>
-        <p><strong>Asja Wefelnberg</strong>
-        Unabhängige Management Consultant für strategisches Business Process Management.
-        <a href="ueber-mich.html" style="text-decoration:underline">Mehr über mich</a></p>
-      </div>
-
-      <nav class="pager">
-        <a href="insight-artikel.html">&larr; Vom Dokumentieren zum Steuern</a>
-        <a href="insight-artikel.html">Warum Process Ownership scheitert &rarr;</a>
-      </nav>
-    </div>
-  </div>
-</section>"""
-page("insight-artikel.html","Prozessarchitektur als Führungsinstrument","Executive Paper über Prozessarchitektur als Führungsentscheidung.","insights.html",body,"Insights · Artikelvorlage")
-
-# ===================================================================
-# ÜBER MICH
-# ===================================================================
-body = """
-<section class="page-hero">
-  <div class="shell grid">
-    <div class="page-hero__text">
-      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Über mich</span></p>
-      <h1>Asja <em>Wefelnberg.</em></h1>
-      <p class="lede">Unabhängige Management Consultant für strategisches Business Process
-      Management – und strategische Sparringspartnerin für Organisationen in Veränderung.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="shell grid">
-    <div class="about__photo"><div class="photo-ph"><span>Porträtfoto</span></div></div>
-    <div class="about__text prose">
-      <!-- PLATZHALTER: persönlicher Text von der Beraterin noch nicht final -->
-      <p>Ich arbeite mit Organisationen, die ihre Prozesse nicht nur dokumentieren, sondern
-      steuern wollen. Meine Arbeit beginnt selten bei einem Modell und fast immer bei der Frage,
-      welche Wirkung Prozessmanagement im Unternehmen überhaupt entfalten soll.</p>
-      <p>Aus dieser Frage leitet sich alles Weitere ab: die Architektur, die Verantwortlichkeiten
-      und die Form der Steuerung. Was dabei entsteht, soll auch dann noch tragen, wenn die
-      Beratung längst abgeschlossen ist.</p>
-      <p>Ich berate unabhängig, ohne Werkzeugbindung und ohne Methodendogma.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band band--quiet">
-  <div class="shell grid">
-    <div class="ex__head">
-      <p class="eyebrow">Beratungsphilosophie</p>
-      <h2 style="font-size:var(--step-4)">Drei <em>Grundsätze.</em></h2>
-    </div>
-    <div class="principle">
-      <h3>Wirkung vor Vollständigkeit</h3>
-      <p>Eine vollständig dokumentierte Prozesslandschaft ohne Steuerungswirkung ist teuer
-      und folgenlos. Ich arbeite von der beabsichtigten Wirkung rückwärts.</p>
-    </div>
-    <div class="principle">
-      <h3>Struktur vor Werkzeug</h3>
-      <p>Werkzeuge lösen keine Strukturfragen. Erst wenn Architektur und Verantwortung geklärt
-      sind, lohnt sich die Diskussion über Software.</p>
-    </div>
-    <div class="principle">
-      <h3>Übergabe von Anfang an</h3>
-      <p>Jede Lösung muss ohne externe Beratung weiterlebbar sein. Deshalb plane ich die
-      Übergabe in die Linie nicht am Ende, sondern am Anfang.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="shell grid">
-    <div class="ex__head">
-      <p class="eyebrow">Beruflicher Hintergrund</p>
-      <h2 style="font-size:var(--step-4)">Stationen.</h2>
-    </div>
-    <!-- PLATZHALTER: echte Stationen, Zeiträume und Rollen müssen von der
-         Beraterin geliefert werden. Nichts hiervon ist belegt. -->
-    <ul class="timeline">
-      <li><span class="when">Heute</span><div>
-        <h3>True Flow Strategy</h3>
-        <p>Unabhängige Beratung für strategisches Business Process Management.</p></div></li>
-      <li><span class="when">Zeitraum folgt</span><div>
-        <h3>Station – Angabe folgt</h3>
-        <p>Beschreibung der Rolle und Verantwortung wird von der Beraterin ergänzt.</p></div></li>
-      <li><span class="when">Zeitraum folgt</span><div>
-        <h3>Station – Angabe folgt</h3>
-        <p>Beschreibung der Rolle und Verantwortung wird von der Beraterin ergänzt.</p></div></li>
-      <li><span class="when">Ausbildung</span><div>
-        <h3>Angabe folgt</h3>
-        <p>Studium und fachliche Qualifikationen werden ergänzt.</p></div></li>
-    </ul>
-  </div>
-</section>"""
-page("ueber-mich.html","Über mich","Asja Wefelnberg – unabhängige Management Consultant für strategisches Business Process Management.","ueber-mich.html",body,"Über mich")
-
-# ===================================================================
-# KONTAKT
-# ===================================================================
-body = """
-<section class="page-hero">
-  <div class="shell grid">
-    <div class="page-hero__text">
-      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Kontakt</span></p>
-      <h1>What&rsquo;s your <em>next step?</em></h1>
-      <p class="lede">Ein erstes Gespräch klärt meist schneller als ein Konzept, wo Ihre
-      Prozesslandschaft wirklich steht.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="shell grid">
-    <div class="contact__main">
-      <!-- Bewusst kein Kontaktformular (Design.md, Abschnitt 6) -->
-      <dl>
-        <div class="contact-line">
-          <dt>E-Mail</dt>
-          <!-- PLATZHALTER: echte Adresse liegt bei Strato (Setup.md, Abschnitt 3) -->
-          <dd><a href="mailto:kontakt@tf-strategy.de">kontakt@tf-strategy.de</a></dd>
-        </div>
-        <div class="contact-line">
-          <dt>LinkedIn</dt>
-          <dd><a href="#">Asja Wefelnberg</a></dd>
-        </div>
-        <div class="contact-line">
-          <dt>Termin</dt>
-          <!-- Verlinkt später direkt auf Calendly, kein Embed -->
-          <dd><a href="#">Erstgespräch buchen</a></dd>
-        </div>
-      </dl>
-      <div style="margin-top:var(--s-4);display:flex;gap:var(--s-2);flex-wrap:wrap">
-        <a class="btn btn--primary" href="#">Erstgespräch vereinbaren <span class="btn__arrow">&rarr;</span></a>
-        <a class="btn btn--ghost" href="mailto:kontakt@tf-strategy.de">E-Mail schreiben</a>
-      </div>
-    </div>
-
-    <div class="contact__aside">
-      <p class="eyebrow">Ablauf</p>
-      <h2 style="font-size:var(--step-3);margin-bottom:var(--s-3)">Wie ein Erstgespräch läuft.</h2>
-      <ul class="howto">
-        <li><div><h3 style="font-size:var(--step-1)">Termin wählen</h3>
-          <p style="margin:0;color:var(--graphite);font-size:var(--step-0)">
-          30 Minuten, per Video oder Telefon – ohne Vorbereitung Ihrerseits.</p></div></li>
-        <li><div><h3 style="font-size:var(--step-1)">Situation schildern</h3>
-          <p style="margin:0;color:var(--graphite);font-size:var(--step-0)">
-          Sie beschreiben, woran es hakt. Ich ordne ein, was ich dazu aus der Praxis kenne.</p></div></li>
-        <li><div><h3 style="font-size:var(--step-1)">Einschätzung erhalten</h3>
-          <p style="margin:0;color:var(--graphite);font-size:var(--step-0)">
-          Sie bekommen eine ehrliche Einschätzung – auch dann, wenn Beratung nicht der
-          nächste sinnvolle Schritt ist.</p></div></li>
-      </ul>
-    </div>
-  </div>
-</section>"""
-page("kontakt.html","Kontakt","Kontakt zu True Flow Strategy – per E-Mail, LinkedIn oder direkt als Erstgespräch.","kontakt.html",body,"Kontakt")
-
-# ===================================================================
-# STARTSEITE
+# 01 – STARTSEITE
 # ===================================================================
 body = """
 <section class="hero">
   <div class="shell grid">
     <div class="hero__text">
-      <p class="eyebrow">Strategisches Prozessmanagement</p>
+      <p class="eyebrow">Strategic Business Process Management &amp; Transformation</p>
       <h1>Turning complexity into <em class="mark">clarity.</em></h1>
-      <p class="hero__sub">Strategisches Prozessmanagement für Organisationen im Wachstum und in Transformation.</p>
-      <p class="hero__body">Ich unterstütze Unternehmen dabei, ihre Prozesslandschaften zu strukturieren,
-      steuerbar zu machen und als wirksames Fundament für Wachstum und Transformation zu etablieren.</p>
+      <p class="hero__sub">Prozessmanagement weitergedacht.</p>
+      <p class="hero__body">Ich unterstütze Organisationen im Wachstum und in Transformation dabei,
+      ihr Prozessmanagement strategisch auszurichten, klare Prozessstrukturen aufzubauen und diese
+      gezielt für ihre Unternehmensentwicklung zu nutzen.</p>
+      <p class="claim"><span>Klare Prozessarchitekturen</span><span>Wirksame Governance</span><span>Skalierbare Organisationen</span></p>
       <div class="hero__ctas">
-        <a class="btn btn--primary" href="leistungen.html">Zusammenarbeit entdecken <span class="btn__arrow">&rarr;</span></a>
-        <a class="btn btn--ghost" href="ueber-mich.html">Mehr über meinen Ansatz</a>
+        <a class="btn btn--primary" href="leistungen.html">Leistungen entdecken <span class="btn__arrow">&rarr;</span></a>
+        <a class="btn btn--ghost" href="kontakt.html">Kontakt aufnehmen</a>
       </div>
     </div>
     <div class="hero__visual">
-      <svg class="flowline" viewBox="0 0 420 300" role="img" aria-label="Verschlungene Linien ordnen sich zu parallelen Bahnen">
+      <svg class="flowline" viewBox="0 0 420 300" role="img" aria-label="Abstrakte Grafik: uneinheitliche Linien ordnen sich zu parallelen Bahnen">
         <circle cx="262" cy="150" r="98"/>
         <path d="M8 40 C 70 112, 40 18, 110 90 S 190 132, 262 86 L 412 86"/>
         <path d="M8 90 C 90 28, 60 150, 140 120 S 200 90, 262 116 L 412 116"/>
@@ -605,80 +139,129 @@ body = """
 <section class="band band--quiet">
   <div class="shell grid">
     <div class="ch__head">
-      <p class="eyebrow">The Challenge</p>
-      <h2>Viele Prozesse.<br><em>Wenig Orientierung.</em></h2>
-      <p class="lede">Prozesslandschaften wachsen mit der Organisation – ihre Steuerbarkeit wächst selten mit.</p>
+      <p class="eyebrow">Typische Ausgangssituationen</p>
+      <h2>Vom Prozessdschungel zur <em>steuerbaren Prozesslandschaft.</em></h2>
+      <p class="lede">Viele Unternehmen haben bereits in ihr Prozessmanagement investiert. Dennoch
+      besteht häufig eine Lücke zwischen dokumentierten Prozessen und einer tatsächlich
+      prozessorientierten Organisation.</p>
     </div>
     <ul class="ch__list">
-      <li><span class="idx">01</span><span class="txt">Historisch gewachsene Prozesslandschaften</span></li>
+      <li><span class="idx">01</span><span class="txt">Historisch gewachsene und uneinheitliche Prozesslandschaften</span></li>
       <li><span class="idx">02</span><span class="txt">Fehlende End-to-End-Transparenz</span></li>
-      <li><span class="idx">03</span><span class="txt">Unklare Verantwortlichkeiten</span></li>
-      <li><span class="idx">04</span><span class="txt">Prozessmanagement ohne steuernde Wirkung</span></li>
-      <li><span class="idx">05</span><span class="txt">Fehlende Grundlagen für Transformation und Automatisierung</span></li>
+      <li><span class="idx">03</span><span class="txt">Unklare Rollen und Verantwortlichkeiten</span></li>
+      <li><span class="idx">04</span><span class="txt">Prozessmanagement ohne erkennbaren Beitrag zur Unternehmenssteuerung</span></li>
+      <li><span class="idx">05</span><span class="txt">Fehlende Prozessgrundlagen für Transformation, KI und Automatisierung</span></li>
     </ul>
-  </div>
-</section>
-
-<section class="impact">
-  <div class="shell impact__inner">
-    <span class="impact__label">Experience &amp; Impact</span>
-    <dl><dt>15+</dt><dd>beratene Organisationen</dd></dl>
-    <dl><dt>200+</dt><dd>strukturierte Prozesse</dd></dl>
-    <dl><dt>6+</dt><dd>Jahre Beratungserfahrung</dd></dl>
+    <div class="ch__head" style="grid-column:1/span 12">
+      <p class="note-inline">Auch Organisationen, die ihr Prozessmanagement erstmals systematisch
+      aufbauen möchten, unterstütze ich bei der Entwicklung einer passenden Struktur.</p>
+    </div>
   </div>
 </section>
 
 <section class="band">
   <div class="shell grid">
     <div class="ex__head">
-      <p class="eyebrow">Expertise</p>
+      <p class="eyebrow">Meine Beratungsschwerpunkte</p>
       <h2>Vier Felder, in denen Prozessarbeit <em>strategisch wirksam</em> wird.</h2>
     </div>
     <a class="field" href="leistungen.html"><span class="field__no">01</span><span>
-      <h3>BPM Strategy &amp; Architecture</h3>
-      <p>Tragfähige Prozessarchitektur und eine BPM-Strategie, die sich an Geschäftszielen ausrichtet statt an Werkzeugen.</p>
+      <h3>BPM-Aufbau &amp; Prozessarchitektur</h3>
+      <p>Aufbau und Weiterentwicklung von Prozesslandschaften, End-to-End-Strukturen und
+      skalierbaren BPM-Frameworks.</p>
     </span></a>
     <a class="field" href="leistungen.html"><span class="field__no">02</span><span>
       <h3>Governance &amp; Process Ownership</h3>
-      <p>Klare Rollen und Entscheidungswege, damit Prozessmanagement verbindlich wird und nicht als Dokumentation endet.</p>
+      <p>Gestaltung von Rollen, Verantwortlichkeiten und Entscheidungsstrukturen sowie deren
+      Verankerung in der Organisation.</p>
     </span></a>
     <a class="field" href="leistungen.html"><span class="field__no">03</span><span>
-      <h3>Process-led Transformation</h3>
-      <p>Transformation vom Prozess her denken – als Grundlage für Digitalisierung, Automatisierung und Reorganisation.</p>
+      <h3>Prozessgetriebene Transformation</h3>
+      <p>Begleitung von Transformationsprogrammen aus Prozessperspektive und Verbindung fachlicher,
+      technologischer und organisatorischer Anforderungen.</p>
     </span></a>
     <a class="field" href="leistungen.html"><span class="field__no">04</span><span>
-      <h3>Process Excellence &amp; Optimization</h3>
-      <p>Prozesse messbar verbessern: Transparenz schaffen, Engstellen lösen, Wirksamkeit nachweisen.</p>
+      <h3>Prozessanalyse &amp; Optimierung</h3>
+      <p>Identifikation von Verbesserungspotenzialen sowie Entwicklung von Maßnahmen zur
+      Harmonisierung, Standardisierung und Automatisierung.</p>
     </span></a>
+    <div style="grid-column:1/span 12;margin-top:var(--s-4)">
+      <a class="btn btn--ghost" href="leistungen.html">Mehr zu meinen Leistungen <span class="btn__arrow">&rarr;</span></a>
+    </div>
   </div>
 </section>
 
-<section class="band band--quiet">
+<section class="band band--graphite">
+  <div class="shell grid">
+    <div class="approach__text">
+      <p class="eyebrow">Mein Beratungsansatz</p>
+      <h2 style="font-size:var(--step-4);margin-bottom:var(--s-3)">Beyond <em>processes.</em></h2>
+      <p class="lede" style="margin-bottom:var(--s-3)">Prozessmanagement ist für mich keine isolierte
+      Disziplin. Es verbindet Unternehmensstrategie, operative Abläufe, Technologie und Organisation.</p>
+      <p class="lede" style="margin-bottom:var(--s-4)">Mein Anspruch ist es, gemeinsam mit meinen
+      Kunden Strukturen zu entwickeln, die verständlich, angemessen und im Arbeitsalltag nutzbar sind.</p>
+      <a class="btn btn--onDark" href="ueber-mich.html">Mehr über meine Arbeitsweise <span class="btn__arrow">&rarr;</span></a>
+    </div>
+    <div class="approach__visual">
+      <svg class="dimensions" viewBox="0 0 460 360" role="img"
+           aria-label="Fünf verbundene Dimensionen: Strategie, Prozesse, Technologie, Organisation, Menschen">
+        <circle class="ring" cx="230" cy="180" r="120"/>
+        <line x1="230" y1="60" x2="344" y2="143"/>
+        <line x1="344" y1="143" x2="301" y2="277"/>
+        <line x1="301" y1="277" x2="160" y2="277"/>
+        <line x1="160" y1="277" x2="116" y2="143"/>
+        <line x1="116" y1="143" x2="230" y2="60"/>
+        <circle class="node" cx="230" cy="60" r="7"/>
+        <circle class="node" cx="344" cy="143" r="7"/>
+        <circle class="node" cx="301" cy="277" r="7"/>
+        <circle class="node" cx="160" cy="277" r="7"/>
+        <circle class="node" cx="116" cy="143" r="7"/>
+        <text x="230" y="38" text-anchor="middle">Strategie</text>
+        <text x="360" y="130" text-anchor="start">Prozesse</text>
+        <text x="317" y="305" text-anchor="middle">Technologie</text>
+        <text x="144" y="305" text-anchor="middle">Organisation</text>
+        <text x="100" y="130" text-anchor="end">Menschen</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="impact">
+  <div class="shell impact__inner">
+    <span class="impact__label">Erfahrung und Referenzen</span>
+    <dl><dt>15+</dt><dd>beratene Organisationen</dd></dl>
+    <dl><dt>200+</dt><dd>strukturierte und weiterentwickelte Prozesse</dd></dl>
+    <dl><dt>6+</dt><dd>Jahre Beratungserfahrung</dd></dl>
+  </div>
+</section>
+
+<section class="band">
   <div class="shell grid">
     <div class="cs__head">
-      <p class="eyebrow">Selected Case Studies</p>
-      <h2>Ausgewählte <em>Beratungsprojekte.</em></h2>
+      <h2>Ausgewählte <em>Projekte.</em></h2>
+      <p class="lede" style="margin-top:var(--s-2)">Erfahrung aus internationalen
+      Transformationsprogrammen, dem Aufbau von BPM-Strukturen und der Weiterentwicklung
+      komplexer Prozesslandschaften.</p>
     </div>
     <div class="cs__all"><a class="btn btn--ghost" href="referenzen.html">Alle</a></div>
-    <!-- PLATZHALTER: anonymisierte Beispiele, keine realen Projektergebnisse -->
-    <a class="cs-card" href="referenz-detail.html">
-      <span class="cs-card__meta">Industrie</span>
-      <h3>Konzernweite Prozessarchitektur</h3>
-      <p>Aufbau einer End-to-End-Prozesslandkarte als gemeinsame Grundlage für mehrere Standorte.</p>
-      <span class="cs-card__more">Case Study lesen <span class="btn__arrow">&rarr;</span></span>
+    <a class="cs-card" href="referenzen.html">
+      <span class="cs-card__meta">Manufacturing</span>
+      <h3>Aufbau und Weiterentwicklung eines unternehmensweiten BPM</h3>
+      <span class="cs-card__more">Projekt ansehen <span class="btn__arrow">&rarr;</span></span>
     </a>
-    <a class="cs-card" href="referenz-detail.html">
+    <a class="cs-card" href="referenzen.html">
       <span class="cs-card__meta">Medizintechnik</span>
-      <h3>Governance und Process Ownership</h3>
-      <p>Einführung eines Rollenmodells mit verbindlichen Verantwortlichkeiten im regulierten Umfeld.</p>
-      <span class="cs-card__more">Case Study lesen <span class="btn__arrow">&rarr;</span></span>
+      <h3>Intercompany-Prozessoptimierung im Rahmen eines BPM-Piloten</h3>
+      <span class="cs-card__more">Projekt ansehen <span class="btn__arrow">&rarr;</span></span>
     </a>
-    <a class="cs-card" href="referenz-detail.html">
+    <a class="cs-card" href="referenzen.html">
       <span class="cs-card__meta">Telekommunikation</span>
-      <h3>Prozessbasis für Automatisierung</h3>
-      <p>Strukturierung der Kernprozesse als belastbare Grundlage für nachgelagerte Automatisierung.</p>
-      <span class="cs-card__more">Case Study lesen <span class="btn__arrow">&rarr;</span></span>
+      <h3>End-to-End-Prozessdesign in einer komplexen IT-Landschaft</h3>
+      <span class="cs-card__more">Projekt ansehen <span class="btn__arrow">&rarr;</span></span>
     </a>
+    <div style="grid-column:1/span 12;margin-top:var(--s-4)">
+      <a class="btn btn--ghost" href="referenzen.html">Ausgewählte Projekte ansehen <span class="btn__arrow">&rarr;</span></a>
+    </div>
   </div>
 </section>
 
@@ -686,41 +269,568 @@ body = """
   <div class="shell grid">
     <div class="ins__head">
       <p class="eyebrow">Insights</p>
-      <h2>Fachartikel, Papers und <em>Frameworks.</em></h2>
+      <h2>Perspektiven, Methoden und <em>Impulse.</em></h2>
+      <p class="lede" style="margin-top:var(--s-2)">Rund um modernes Prozessmanagement.</p>
     </div>
-    <div class="ins__all"><a class="btn btn--onDark" href="insights.html">Alle</a></div>
-    <a class="ins-row" href="insight-artikel.html">
-      <span class="ins-row__date">März 2026</span>
-      <h3>Prozessarchitektur als Führungsinstrument</h3>
-      <span class="ins-row__type">Executive Paper</span>
-      <span class="ins-row__arrow">&rarr;</span>
-    </a>
-    <a class="ins-row" href="insight-artikel.html">
-      <span class="ins-row__date">Februar 2026</span>
-      <h3>Warum Process Ownership in der Praxis scheitert</h3>
-      <span class="ins-row__type">Artikel</span>
-      <span class="ins-row__arrow">&rarr;</span>
-    </a>
-    <a class="ins-row" href="insight-artikel.html">
-      <span class="ins-row__date">Januar 2026</span>
-      <h3>BPM Reality Check – Standortbestimmung in fünf Dimensionen</h3>
-      <span class="ins-row__type">Framework · PDF</span>
-      <span class="ins-row__arrow">&rarr;</span>
-    </a>
+    <!-- Zeigt ausschließlich veröffentlichte Beiträge. Solange keiner veröffentlicht ist,
+         entfällt diese Sektion auf der Live-Seite automatisch (Design.md, 01 + 05). -->
+    <div class="empty-state">
+      <strong>Noch keine veröffentlichten Beiträge</strong>
+      Diese Sektion erscheint, sobald der erste Insight veröffentlicht ist.
+      Im Prototyp bleibt sie zur Ansicht sichtbar.
+    </div>
+    <div style="grid-column:1/span 12;margin-top:var(--s-4)">
+      <a class="btn btn--onDark" href="insights.html">Alle Insights entdecken <span class="btn__arrow">&rarr;</span></a>
+    </div>
   </div>
 </section>
 
 <section class="about">
   <div class="shell grid">
-    <div class="about__photo"><div class="photo-ph"><span>Porträtfoto</span></div></div>
+    <div class="about__photo">
+      <!-- PLATZHALTER: persönliches Businessfoto (Design.md, 01) -->
+      <div class="photo-ph"><span>Businessfoto</span></div>
+    </div>
     <div class="about__text">
       <p class="eyebrow">Über mich</p>
       <h2>Asja Wefelnberg</h2>
-      <p>Unabhängige Management Consultant mit Fokus auf strategisches Business Process Management.
-      Ich arbeite als strategische Sparringspartnerin für Organisationen, die ihre Prozesse nicht nur
-      dokumentieren, sondern steuern wollen.</p>
-      <a class="btn btn--ghost" href="ueber-mich.html">Mehr über meinen Ansatz <span class="btn__arrow">&rarr;</span></a>
+      <p class="hero__sub" style="margin-bottom:var(--s-3)">Unabhängige Unternehmensberaterin und
+      strategische Sparringspartnerin für Business Process Management.</p>
+      <p>Ich verbinde analytisches und strukturiertes Arbeiten mit einem ganzheitlichen Blick auf
+      Organisationen und die Menschen, die sie gestalten.</p>
+      <a class="btn btn--ghost" href="ueber-mich.html">Mehr über mich <span class="btn__arrow">&rarr;</span></a>
     </div>
   </div>
 </section>"""
-page("index.html","Strategisches Prozessmanagement","Unabhängige Beratung für strategisches Business Process Management, Prozessarchitektur und Governance.","index.html",body,"Startseite")
+print("Erzeuge Seiten:")
+page("index.html","Strategisches Business Process Management",
+ "Unabhängige Beratung für strategisches Business Process Management, Prozessarchitektur, Governance und Transformation.",
+ "index.html", body, "Startseite",
+ cta("Lassen Sie uns ins Gespräch kommen.",
+     "Sie möchten Ihr Prozessmanagement aufbauen, weiterentwickeln oder stärker in Ihrer Organisation verankern?"))
+
+# ===================================================================
+# 02 – LEISTUNGEN
+# ===================================================================
+SERVICES = [
+ ("1","BPM-Aufbau &amp; Prozessarchitektur",
+  "Eine konsistente Prozessarchitektur schafft Orientierung und bildet die Grundlage für ein "
+  "unternehmensweites Prozessmanagement.",
+  ["BPM-Strategie und Zielbild",
+   "Aufbau und Weiterentwicklung von Prozesslandschaften und Process Houses",
+   "Definition von End-to-End-Prozessen",
+   "Analyse bestehender Prozessstrukturen und Identifikation von Redundanzen",
+   "Ableitung und Einordnung von Business Capabilities",
+   "Entwicklung von BPM-Roadmaps"]),
+ ("2","Governance &amp; Process Ownership",
+  "Damit Prozessmanagement über die Dokumentation hinausgeht, braucht es klare "
+  "Verantwortlichkeiten und einen Anschluss an bestehende Entscheidungs- und Steuerungsstrukturen.",
+  ["Entwicklung von BPM-Governance-Frameworks","Rollenmodelle und Verantwortlichkeiten",
+   "Gestaltung von Process Ownership","Integration in bestehende Operating Models",
+   "Prozess-KPIs und Review-Zyklen","Befähigung der verantwortlichen Rollen"]),
+ ("3","Prozessgetriebene Transformation",
+  "Eine belastbare Prozessbasis hilft Unternehmen, technologische und organisatorische "
+  "Veränderungen fachlich fundiert zu gestalten.",
+  ["Prozessberatung im Rahmen von ERP- und S/4HANA-Transformationen",
+   "End-to-End-Zielprozessdesign","Prozessharmonisierung und Standardisierung",
+   "Fit-to-Standard-Workshops","Abstimmung fachlicher und technischer Anforderungen",
+   "Vorbereitung von Automatisierungs- und KI-Initiativen aus Prozessperspektive"]),
+ ("4","Prozessanalyse &amp; Optimierung",
+  "Nicht jeder Prozess benötigt denselben Grad an Aufmerksamkeit. Im Mittelpunkt steht die Frage, "
+  "wo Veränderungen einen relevanten Beitrag zu den Unternehmenszielen leisten können.",
+  ["Analyse von Schwachstellen und Verbesserungspotenzialen","Entwicklung von Zielprozessen",
+   "Bewertung und Priorisierung von Maßnahmen",
+   "Unterstützung bei der Entwicklung von Business Cases","KPI-gestützte Prozessverbesserung",
+   "Fachliche Begleitung der Umsetzung"]),
+]
+MODULES = [
+ ("BPM Reality Check",
+  "Standortbestimmung des bestehenden Prozessmanagements, Identifikation zentraler Handlungsfelder "
+  "und Ableitung einer priorisierten Entwicklungsroadmap."),
+ ("BPM Quickstart",
+  "Strukturierter Aufbau eines unternehmensweiten Prozessmanagements – vom Zielbild über die "
+  "initiale Prozesslandschaft bis zu einer passenden Basis-Governance."),
+ ("BPM Scale-up",
+  "Weiterentwicklung historisch gewachsener BPM-Strukturen mit dem Ziel, Komplexität zu reduzieren "
+  "und eine konsistente, skalierbare Prozessarchitektur zu schaffen."),
+ ("Strengthening Process Ownership",
+  "Analyse und Weiterentwicklung von Prozessverantwortung mit Fokus auf Rollen, Mandate, "
+  "Entscheidungsrechte und die Integration in bestehende Steuerungsstrukturen."),
+]
+COLLAB = [
+ ("Strategisches Sparring",
+  "Unabhängige fachliche Beratung für BPM-Verantwortliche, Transformation Leads und Führungskräfte."),
+ ("Abgegrenzte Beratungsmandate",
+  "Gemeinsame Bearbeitung einer konkreten strategischen oder konzeptionellen Aufgabenstellung."),
+ ("Längerfristige Projektbegleitung",
+  "Kontinuierliche fachliche und methodische Begleitung beim Aufbau und der Weiterentwicklung von "
+  "BPM-Strukturen sowie in Transformationsprogrammen."),
+ ("Workshops &amp; Enablement",
+  "Konzeption und Moderation gezielter Arbeitsformate zur gemeinsamen Lösungsentwicklung, "
+  "Entscheidungsfindung und Befähigung interner Verantwortlicher."),
+]
+body = """
+<section class="page-hero">
+  <div class="shell grid">
+    <div class="page-hero__text">
+      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Leistungen</span></p>
+      <h1>Strategisches <em>Prozessmanagement.</em></h1>
+      <p class="lede">Jede Organisation hat andere Anforderungen an ihr Prozessmanagement.
+      Entscheidend ist, eine Struktur zu entwickeln, die zu den Unternehmenszielen, dem
+      organisatorischen Kontext und dem jeweiligen Reifegrad passt.</p>
+    </div>
+    <div class="page-hero__aside">
+      <p style="margin:0;color:var(--graphite)">Ich unterstütze Unternehmen sowohl beim erstmaligen
+      Aufbau als auch bei der gezielten Weiterentwicklung bestehender BPM-Strukturen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell grid">
+    <div class="ex__head">
+      <p class="eyebrow">Beratungsschwerpunkte</p>
+    </div>
+"""
+for no, title, text, items in SERVICES:
+    lis = "".join("<li>%s</li>" % i for i in items)
+    body += f"""    <article class="service">
+      <span class="service__no">{no}</span>
+      <div><h2>{title}</h2><p>{text}</p></div>
+      <div><h3 style="font-family:var(--font-ui);font-size:.72rem;font-weight:600;
+      letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:var(--s-2)">
+      Leistungsbausteine</h3><ul class="service__list">{lis}</ul></div>
+    </article>
+"""
+body += """  </div>
+</section>
+
+<section class="band band--quiet">
+  <div class="shell grid">
+    <div class="ex__head">
+      <p class="eyebrow">Ausgewählte Beratungsangebote</p>
+      <h2 style="font-size:var(--step-4)">Klar umrissene <em>Formate.</em></h2>
+      <p class="lede" style="margin-top:var(--s-2)">Die folgenden Angebote adressieren typische
+      Ausgangssituationen und können individuell auf die Organisation zugeschnitten werden.</p>
+    </div>
+"""
+for title, text in MODULES:
+    body += f"""    <article class="module"><h3>{title}</h3><p>{text}</p></article>
+"""
+body += """  </div>
+</section>
+
+<section class="band">
+  <div class="shell grid">
+    <div class="ex__head">
+      <p class="eyebrow">Möglichkeiten der Zusammenarbeit</p>
+      <h2 style="font-size:var(--step-4)">Formen der <em>Zusammenarbeit.</em></h2>
+    </div>
+"""
+for i,(title,text) in enumerate(COLLAB,1):
+    body += f"""    <div class="collab"><span class="collab__no">0{i}</span>
+      <div><h3>{title}</h3><p>{text}</p></div></div>
+"""
+body += """  </div>
+</section>
+
+<section class="band band--quiet">
+  <div class="shell grid">
+    <div class="approach__text" style="grid-column:1/span 7">
+      <p class="eyebrow">Methoden und Technologien</p>
+      <h2 style="font-size:var(--step-3);margin-bottom:var(--s-3)">Methodenoffen und
+      <em>technologieoffen.</em></h2>
+      <p style="color:var(--graphite);max-width:52ch">Meine Beratung ist grundsätzlich methoden- und
+      technologieoffen. Je nach Aufgabenstellung arbeite ich unter anderem mit:</p>
+      <p class="tech"><span>BPMN 2.0</span><span>SAP Signavio</span><span>Prozess-KPIs</span><span>Process Mining</span></p>
+      <p style="color:var(--graphite);max-width:52ch;margin:0">Methoden und Technologien dienen
+      dabei einem konkreten fachlichen Zweck.</p>
+    </div>
+  </div>
+</section>"""
+page("leistungen.html","Leistungen",
+ "Beratungsschwerpunkte, Beratungsangebote und Formen der Zusammenarbeit im strategischen Prozessmanagement.",
+ "leistungen.html", body, "Leistungen",
+ cta("Lassen Sie uns ins Gespräch kommen.",
+     "Ich freue mich auf einen Austausch über Ihre Ausgangssituation und eine mögliche Zusammenarbeit.",
+     "Über eine Zusammenarbeit sprechen"))
+
+# ===================================================================
+# 03 – REFERENZEN (fünf Projekte, ohne Detailseiten)
+# ===================================================================
+REFS = [
+ ("Aufbau und Weiterentwicklung eines unternehmensweiten Prozessmanagements",
+  "Manufacturing","International tätiger Industriehersteller",
+  "Beratung bei der Weiterentwicklung des unternehmensweiten Business Process Managements im "
+  "Kontext einer S/4HANA-Transformation.",
+  ["Entwicklung von End-to-End-Prozesslandkarten",
+   "Weiterentwicklung der Prozessarchitektur und BPM-Governance",
+   "Beratung der BPM-Verantwortlichen",
+   "Methodische Begleitung der Fachbereiche bei der Prozessharmonisierung und -optimierung",
+   "Befähigung von Process Ownern und Key Usern"], None),
+ ("Intercompany-Prozessoptimierung im Rahmen eines BPM-Piloten",
+  "Medizintechnik","International tätiger Hersteller von Brillengläsern und Medizintechniklösungen",
+  "Analyse und Weiterentwicklung eines Intercompany-Prozesses im Purchase-to-Pay-Umfeld als Teil "
+  "einer BPM-Pilotinitiative.",
+  ["Analyse bestehender Prozesse und Schwachstellen",
+   "Entwicklung eines End-to-End-Zielprozesses",
+   "Identifikation von Verbesserungspotenzialen und Entwicklung eines Business Case",
+   "Beratung zu Rollen und Verantwortlichkeiten",
+   "Ableitung fachlicher Anforderungen für die IT"], None),
+ ("End-to-End-Prozessdesign in einer komplexen IT-Landschaft",
+  "Telekommunikation","Deutscher DAX-Konzern",
+  "Mitarbeit in einem organisationsübergreifenden Projekt zur Harmonisierung und Digitalisierung "
+  "des Order-to-Delivery-Prozesses.",
+  ["Analyse der bestehenden Prozess- und Systemlandschaft",
+   "Entwicklung eines abgestimmten Zielprozesses",
+   "Übersetzung fachlicher Anforderungen in User Stories",
+   "Abstimmung mit internationalen Implementierungsteams"],
+  "Im Rahmen des Projekts wurde ein jährliches Einsparpotenzial von rund fünf Millionen Euro identifiziert."),
+ ("Entwicklung einer Prozesslandschaft als Grundlage für Unternehmenswachstum",
+  "Technologie","Internationales Technologieunternehmen",
+  "Unterstützung beim Aufbau einer neuen Prozesslandschaft im Kontext der langfristigen "
+  "Wachstumsstrategie des Unternehmens.",
+  ["Analyse relevanter Kernprozesse","Konzeption und Moderation von Prozessworkshops",
+   "Methodische Begleitung des Projektteams","Coaching in der Prozessmodellierung"], None),
+ ("Länderübergreifender Aufbau eines Business Process Managements",
+  "Erneuerbare Energien","Internationaler Service Provider",
+  "Aufbau einer Prozesslandschaft unter Einbindung internationaler Tochtergesellschaften.",
+  ["Leitung des BPM-Teilprojekts für Spanien und Italien",
+   "Konzeption und Moderation von Prozessworkshops",
+   "Identifikation und Begleitung von Optimierungsmaßnahmen",
+   "Aufbau der Prozesslandschaft in SAP Signavio",
+   "Befähigung von Business Process Managern und Key Usern"], None),
+]
+body = """
+<section class="page-hero">
+  <div class="shell grid">
+    <div class="page-hero__text">
+      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Referenzen</span></p>
+      <h1>Ausgewählte <em>Beratungsprojekte.</em></h1>
+      <p class="lede">Meine Projekterfahrung umfasst den Aufbau und die Weiterentwicklung von
+      Business Process Management, Prozessoptimierung und die Begleitung von
+      Transformationsprogrammen in unterschiedlichen Branchen.</p>
+    </div>
+    <div class="page-hero__aside">
+      <p style="margin:0;color:var(--graphite)">Die folgenden Projekte geben einen Einblick in meine
+      bisherigen Aufgabenstellungen und fachlichen Beiträge.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell grid">
+    <!-- PRÜFEN: Formulierung mit der Beraterin abstimmen. Design.md verlangt, Projekte aus
+         früheren Anstellungen nicht als Mandate von True Flow Strategy darzustellen. -->
+    <div class="notice">
+      <p>Alle Projekte sind anonymisiert dargestellt. Ein Teil der Projekte entstand im Rahmen
+      früherer Anstellungen als Beraterin und nicht als direktes Mandat von True Flow Strategy.</p>
+    </div>
+"""
+for title, branche, kunde, desc, items, extra in REFS:
+    lis = "".join("<li>%s</li>" % i for i in items)
+    note = f'<p class="ref__note">{extra}</p>' if extra else ""
+    body += f"""    <article class="ref">
+      <div class="ref__head">
+        <h2>{title}</h2>
+        <dl class="ref__meta">
+          <div><dt>Branche</dt><dd>{branche}</dd></div>
+          <div><dt>Kunde</dt><dd>{kunde}</dd></div>
+        </dl>
+        <p>{desc}</p>{note}
+      </div>
+      <div class="ref__body">
+        <h3>Mein Beitrag</h3>
+        <ul>{lis}</ul>
+      </div>
+    </article>
+"""
+body += """  </div>
+</section>"""
+page("referenzen.html","Referenzen",
+ "Ausgewählte Beratungsprojekte aus Manufacturing, Medizintechnik, Telekommunikation, Technologie und erneuerbaren Energien.",
+ "referenzen.html", body, "Referenzen", CTA_STD)
+
+# ===================================================================
+# 04 – ÜBER MICH
+# ===================================================================
+VALUES = [
+ ("Unabhängigkeit","Eigenständig denken und Empfehlungen aus fachlicher Überzeugung geben."),
+ ("Klarheit","Komplexe Zusammenhänge verständlich machen und sich auf das Wesentliche konzentrieren."),
+ ("Sinnhaftigkeit","Methoden und Technologien dort einsetzen, wo sie einen konkreten Nutzen stiften."),
+ ("Aufrichtigkeit","Offen kommunizieren und auch schwierige Themen konstruktiv ansprechen."),
+ ("Ganzheitlichkeit","Organisation, Prozesse und Menschen in ihrer Wechselwirkung betrachten."),
+]
+CAREER = [
+ ("Seit Februar 2026","Selbstständige Unternehmensberaterin",""),
+ ("2023–2026","Detecon International",
+  "Managerin, Business Technology, Business Process Management &amp; Application Digitization"),
+ ("2020–2023","c.con Management Consulting","Beraterin / Senior Beraterin"),
+ ("Akademisch","M.A. Kulturwirt",
+  "Betriebswirtschaftslehre, Wirtschaftsgeographie und Kulturwissenschaften"),
+]
+QUALS = ["SAP Certified Application Associate – SAP Signavio","Certified Pega Business Architect",
+ "Professional Scrum Master I","Professional Scrum Product Owner I",
+ "ARIS Process Modeler Associate","Data-Driven Process Improvement"]
+
+body = """
+<section class="page-hero">
+  <div class="shell grid">
+    <div class="page-hero__text">
+      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Über mich</span></p>
+      <h1>Hallo, ich bin <em>Asja Wefelnberg.</em></h1>
+      <p class="lede">Unabhängige Unternehmensberaterin für strategisches Prozessmanagement
+      und Transformation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell grid">
+    <div class="about__photo">
+      <!-- PLATZHALTER: persönliches Businessfoto -->
+      <div class="photo-ph"><span>Businessfoto</span></div>
+    </div>
+    <div class="about__text prose">
+      <h2 style="font-size:var(--step-3);margin-top:0">Was mich antreibt</h2>
+      <p>Nach mehreren Jahren in der Unternehmensberatung habe ich mich bewusst für die
+      Selbstständigkeit entschieden.</p>
+      <p>Ich möchte näher an meinen Kunden und ihren tatsächlichen Herausforderungen arbeiten,
+      mich auf Themen konzentrieren, die ich für sinnvoll und relevant halte, und meine Beratung
+      nach meinen eigenen Überzeugungen gestalten.</p>
+      <p>Für mich bedeutet Unabhängigkeit auch, bestehende Ansätze hinterfragen zu können, eine
+      eigene Perspektive einzubringen und eine klare Haltung zu zeigen.</p>
+      <p>Am Prozessmanagement interessiert mich insbesondere das Zusammenspiel von Strategie,
+      Prozessen, Technologie, Organisation und Menschen. Mich beschäftigt die Frage, wie Unternehmen
+      ihre Strukturen so gestalten können, dass sie im Alltag funktionieren und gleichzeitig Raum
+      für Weiterentwicklung lassen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band--quiet">
+  <div class="shell grid">
+    <div class="article-body prose" style="grid-column:1/span 7">
+      <h2 style="margin-top:0">Wie ich arbeite</h2>
+      <p>Ich arbeite analytisch, strukturiert und mit einem Blick für das große Ganze. Dabei ist es
+      mir wichtig, die individuellen Gegebenheiten einer Organisation zu verstehen, bevor ich
+      Lösungen entwickle.</p>
+      <p>Ich bringe gerne eigene Perspektiven ein, hinterfrage bestehende Ansätze und spreche auch
+      unbequeme Themen offen an. Gleichzeitig lege ich großen Wert auf eine vertrauensvolle und
+      wertschätzende Zusammenarbeit.</p>
+      <p>Meine Rolle verstehe ich als unabhängige Sparringspartnerin, die gemeinsam mit ihren Kunden
+      an sinnvollen und tragfähigen Lösungen arbeitet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell grid">
+    <div class="ex__head">
+      <p class="eyebrow">Was mir in der Beratung wichtig ist</p>
+      <h2 style="font-size:var(--step-4)">Fünf <em>Haltungen.</em></h2>
+    </div>
+"""
+for title, text in VALUES:
+    body += f"""    <div class="principle"><h3>{title}</h3><p>{text}</p></div>
+"""
+body += """  </div>
+</section>
+
+<section class="band band--quiet">
+  <div class="shell grid">
+    <div class="ex__head">
+      <p class="eyebrow">Beruflicher Hintergrund</p>
+      <h2 style="font-size:var(--step-4)">Stationen.</h2>
+    </div>
+    <ul class="timeline">
+"""
+for when, what, detail in CAREER:
+    d = f"<p>{detail}</p>" if detail else ""
+    body += f"""      <li><span class="when">{when}</span><div><h3>{what}</h3>{d}</div></li>
+"""
+body += """    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell grid">
+    <div class="ex__head">
+      <p class="eyebrow">Ausgewählte Qualifikationen</p>
+    </div>
+    <ul class="quals">
+"""
+for q in QUALS:
+    body += f"      <li>{q}</li>\n"
+body += """    </ul>
+    <!-- OPTIONAL: Download Beratungsprofil – Datei liegt noch nicht vor -->
+    <div class="download" style="grid-column:1/span 12">
+      <div>
+        <strong>Aktuelles Beratungsprofil</strong>
+        <span>PDF · Datei wird noch bereitgestellt</span>
+      </div>
+      <a class="btn btn--ghost" href="#">Profil herunterladen <span class="btn__arrow">&darr;</span></a>
+    </div>
+  </div>
+</section>"""
+page("ueber-mich.html","Über mich",
+ "Asja Wefelnberg – unabhängige Unternehmensberaterin für strategisches Prozessmanagement und Transformation.",
+ "ueber-mich.html", body, "Über mich", CTA_STD)
+
+# ===================================================================
+# 05 – INSIGHTS (Entwürfe werden nicht öffentlich angezeigt)
+# ===================================================================
+body = """
+<section class="page-hero">
+  <div class="shell grid">
+    <div class="page-hero__text">
+      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Insights</span></p>
+      <h1>Wissen und <em>Perspektiven.</em></h1>
+      <p class="lede">Fachartikel, Methoden und Impulse rund um strategisches Prozessmanagement,
+      Organisationsentwicklung und Transformation.</p>
+    </div>
+    <div class="page-hero__aside">
+      <p style="margin:0;color:var(--graphite)">Raum für eigene fachliche Perspektiven, Erfahrungen
+      aus der Beratungspraxis und praxisorientierte Arbeitshilfen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell grid">
+    <div class="ex__head">
+      <p class="eyebrow">Content-Kategorien</p>
+    </div>
+    <div class="category"><h3>Fachartikel</h3>
+      <p>Perspektiven und Impulse aus der Beratungspraxis.</p></div>
+    <div class="category"><h3>Executive Papers &amp; Whitepaper</h3>
+      <p>Vertiefende Ausarbeitungen für Entscheiderinnen und Entscheider.</p></div>
+    <div class="category"><h3>Methoden &amp; Tools</h3>
+      <p>Praxisorientierte Arbeitshilfen und Leitfäden.</p></div>
+  </div>
+</section>
+
+<section class="band band--quiet">
+  <div class="shell grid">
+    <!-- Veröffentlichte Beiträge erscheinen hier. Noch ist keiner freigegeben.
+         ENTWÜRFE (Design.md, 05) – bewusst NICHT öffentlich gerendert:
+         - DRAFT  Strengthening Process Ownership (Executive Paper)
+                  Wie muss eine Organisation gestaltet sein, damit Prozessverantwortung
+                  tatsächlich wirksam werden kann?
+         - DRAFT  BPM Quickstart (Methoden & Tools) – Status: In Entwicklung
+         - IDEE   1.000 dokumentierte Prozesse – und trotzdem keine Transparenz
+         - IDEE   Process Owner ohne Mandat
+         - IDEE   Die Renaissance des Prozessmanagements durch KI und Automatisierung
+         - IDEE   Wie viel Prozessmanagement braucht eine Organisation wirklich?
+         Filterfunktionen folgen erst bei einer größeren Anzahl veröffentlichter Inhalte. -->
+    <div class="empty-state">
+      <strong>Die ersten Beiträge erscheinen in Kürze.</strong>
+      Inhalte werden erst nach Fertigstellung und Freigabe veröffentlicht.
+    </div>
+  </div>
+</section>"""
+page("insights.html","Insights",
+ "Fachartikel, Executive Papers und Methoden rund um strategisches Prozessmanagement.",
+ "insights.html", body, "Insights", CTA_STD)
+
+# ===================================================================
+# 06 – KONTAKT
+# ===================================================================
+body = f"""
+<section class="page-hero">
+  <div class="shell grid">
+    <div class="page-hero__text">
+      <p class="breadcrumb"><a href="index.html">Startseite</a> <span>/</span> <span>Kontakt</span></p>
+      <h1>Lassen Sie uns ins <em>Gespräch kommen.</em></h1>
+      <p class="lede">Sie beschäftigen sich mit dem Aufbau oder der Weiterentwicklung Ihres
+      Prozessmanagements und suchen eine unabhängige fachliche Perspektive?</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell grid">
+    <div class="contact__main">
+      <p style="color:var(--graphite);max-width:48ch;margin-top:0">Ich freue mich auf einen
+      Austausch über Ihre Ausgangssituation und eine mögliche Zusammenarbeit.</p>
+      <!-- Kein Kontaktformular, kein Terminbuchungssystem (Design.md, 06) -->
+      <dl>
+        <div class="contact-line"><dt>Name</dt><dd>Asja Wefelnberg</dd></div>
+        <div class="contact-line"><dt>Rolle</dt><dd>Independent Management Consultant</dd></div>
+        <div class="contact-line"><dt>E-Mail</dt>
+          <dd><a href="mailto:{MAIL}">{MAIL}</a></dd></div>
+        <div class="contact-line"><dt>LinkedIn</dt>
+          <dd><a href="{LINKEDIN}">asjawefelnberg</a></dd></div>
+        <div class="contact-line"><dt>Standort</dt><dd>Köln, Deutschland</dd></div>
+      </dl>
+      <div style="margin-top:var(--s-4)">
+        <a class="btn btn--primary" href="mailto:{MAIL}">E-Mail schreiben <span class="btn__arrow">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="contact__aside">
+      <svg class="flowline" viewBox="0 0 420 260" role="img"
+           aria-label="Abstrakte Grafik: Linien laufen auf einen Punkt zu">
+        <circle cx="300" cy="130" r="82"/>
+        <path d="M8 40 C 120 40, 150 130, 300 130"/>
+        <path class="accent" d="M8 110 C 140 110, 170 130, 300 130"/>
+        <path d="M8 180 C 120 180, 160 130, 300 130"/>
+        <path d="M8 240 C 150 240, 180 130, 300 130"/>
+      </svg>
+    </div>
+  </div>
+</section>"""
+page("kontakt.html","Kontakt",
+ "Kontakt zu Asja Wefelnberg, True Flow Strategy – per E-Mail oder LinkedIn.",
+ "kontakt.html", body, "Kontakt", "")
+
+# ===================================================================
+# VORLAGE – Case-Study-Detailseite (in V1 NICHT verlinkt)
+# Design.md, 03: „Separate Detailseiten sind zunächst nicht erforderlich.“
+# Bleibt als Vorlage für spätere Versionen erhalten.
+# ===================================================================
+body = """
+<section class="band band--quiet" style="padding-block:var(--s-3)">
+  <div class="shell">
+    <p class="notice" style="margin:0;grid-column:auto"><strong>Vorlage, nicht Teil von V1.</strong>
+    Laut Content V1.0 sind separate Detailseiten für Referenzen zunächst nicht erforderlich.
+    Diese Seite ist nirgends verlinkt und dient als Vorlage für spätere Versionen.</p>
+  </div>
+</section>
+
+<section class="page-hero">
+  <div class="shell grid">
+    <div class="page-hero__text">
+      <p class="eyebrow">Manufacturing</p>
+      <h1>Aufbau und Weiterentwicklung eines <em>unternehmensweiten BPM.</em></h1>
+      <p class="lede">Beratung bei der Weiterentwicklung des unternehmensweiten Business Process
+      Managements im Kontext einer S/4HANA-Transformation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell grid">
+    <dl class="facts">
+      <div><dt>Branche</dt><dd>Manufacturing</dd></div>
+      <div><dt>Kunde</dt><dd>Industriehersteller</dd></div>
+      <div><dt>Rolle</dt><dd>Beratung</dd></div>
+      <div><dt>Kontext</dt><dd>S/4HANA-Transformation</dd></div>
+    </dl>
+    <div class="article-body prose">
+      <h2>Ausgangssituation</h2>
+      <p>Platzhalter – wird je Projekt befüllt.</p>
+      <h2>Herausforderung</h2>
+      <p>Platzhalter – wird je Projekt befüllt.</p>
+      <h2>Mein Beitrag</h2>
+      <div class="step"><span class="step__no">01</span><div><h3>Schritt</h3>
+        <p>Platzhalter.</p></div></div>
+      <div class="step"><span class="step__no">02</span><div><h3>Schritt</h3>
+        <p>Platzhalter.</p></div></div>
+      <div class="result"><h2>Ergebnis</h2>
+        <ul><li>Platzhalter – nur freigegebene Ergebnisse veröffentlichen.</li></ul></div>
+    </div>
+  </div>
+</section>"""
+page("_vorlage-referenz-detail.html","Vorlage Case Study",
+ "Vorlage für Referenz-Detailseiten, in Version 1 nicht verlinkt.",
+ "referenzen.html", body, "Vorlage · nicht verlinkt", CTA_STD)
