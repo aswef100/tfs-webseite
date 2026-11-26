@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Flow Strategy – Design-Prototypen</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--carbon:#202020;--graphite:#333533;--yellow:#FFD300;--grey:#D6D6D6;--lilac:#F6EEFD}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--carbon);line-height:1.6;
+  background:var(--lilac);padding:clamp(1.5rem,5vw,5rem)}
+.wrap{max-width:1100px;margin-inline:auto}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.03em;
+  line-height:1.02;margin:0 0 1rem}
+.sub{font-size:1.15rem;color:var(--graphite);max-width:60ch;margin:0 0 3.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.5rem}
+.card{background:#fff;border:1px solid var(--grey);padding:2rem;display:flex;
+  flex-direction:column;gap:1rem;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.card:hover{transform:translateY(-4px)}
+.card h2{font-family:"Space Grotesk",sans-serif;font-size:1.6rem;letter-spacing:-.025em;margin:0}
+.tag{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+  color:#6B6D6B;display:flex;align-items:center;gap:.6rem}
+.tag::before{content:"";width:26px;height:3px;background:var(--yellow)}
+ul{margin:0;padding-left:1.1rem;color:var(--graphite)}
+li{margin-bottom:.35rem}
+.btn{align-self:flex-start;margin-top:auto;background:var(--yellow);color:var(--carbon);
+  font-weight:600;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.9rem 1.5rem;text-decoration:none}
+.btn:hover{background:#FFEE32}
+.swatches{display:flex;gap:0;margin-top:3.5rem;border:1px solid var(--grey)}
+.sw{flex:1;height:64px;display:flex;align-items:flex-end;justify-content:center;
+  font-size:.62rem;font-weight:600;padding-bottom:.4rem;letter-spacing:.06em}
+.round{font-family:"Space Grotesk",sans-serif;font-size:.78rem;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:#6B6D6B;margin:3rem 0 1rem}
+.card--muted{opacity:.62}
+.card--muted:hover{opacity:1}
+.btn--quiet{background:#D6D6D6}
+.btn--quiet:hover{background:#FFD300}
+.logo-note{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;background:#333533;
+  color:#F6EEFD;padding:1.5rem;margin-top:3.5rem}
+.logo-note img{width:120px;height:120px;object-fit:cover;flex:none}
+.logo-note p{margin:0;font-size:.9rem;max-width:62ch}
+.logo-note strong{color:#FFEE32}
+.note{margin-top:2rem;font-size:.9rem;color:var(--graphite);max-width:70ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Design-Richtungen</h1>
+  <p class="sub">Entschieden ist Variante D. Die vollständige Startseite oben zeigt alle acht
+  Briefing-Sections in kompakter Anordnung. Darunter die Zwischenstände.</p>
+  <p class="sub" style="display:none">Runde 2 setzt dein Feedback um: Grundaufbau von Variante A, dunkler Header und
+  Wortmarke aus Variante B, Soft Lilac als Sektionsfläche entfernt. Beide Varianten unterscheiden
+  sich nur noch in einer Frage – folgt die Typografie dem Serif-Charakter des Logos oder nicht?</p>
+
+  <article class="card" style="border:2px solid #202020;margin-bottom:1rem;background:#FFFDF2">
+    <p class="tag">Klickbarer Prototyp · 8 Seiten</p>
+    <h2>Vollständige Website</h2>
+    <ul>
+      <li>Startseite, Leistungen, Referenzen (Übersicht + Detailvorlage)</li>
+      <li>Insights (Übersicht + Artikelvorlage), Über mich, Kontakt</li>
+      <li>Navigation funktioniert, gemeinsames <code>style.css</code> als Designsystem</li>
+      <li>Entspricht bereits der späteren Astro-Struktur: Layout, Komponenten, Seiten</li>
+    </ul>
+    <a class="btn" href="seiten/index.html">Website-Prototyp öffnen</a>
+  </article>
+
+  <p class="round">Einzelansichten</p>
+
+  <article class="card" style="margin-bottom:1rem">
+    <p class="tag">Variante D, vollständige Startseite</p>
+    <h2>Startseite komplett &amp; kompakt</h2>
+    <ul>
+      <li>Alle acht Briefing-Sections auf der Seite</li>
+      <li>Kennzahlen als schmales Band statt eigener Sektion</li>
+      <li>Expertise im 2×2-Raster, Herausforderungen zweispaltig</li>
+      <li>Über mich und Kontakt zu einer Sektion zusammengefasst</li>
+      <li>Abstände gestaucht: Sektionsrhythmus 5,5 statt 10 rem</li>
+    </ul>
+    <a class="btn" href="variante-d-komplett.html">Vollständige Startseite öffnen</a>
+  </article>
+
+  <p class="round">Runde 2 · Schriftentscheidung (erledigt: D)</p>
+  <div class="cards">
+    <article class="card">
+      <p class="tag">Variante C</p>
+      <h2>Calm / Sans</h2>
+      <ul>
+        <li>Headlines in Space Grotesk, Fließtext in Inter</li>
+        <li>Logo-Wortmarke als Serif im Header – bleibt ein eigenständiges Element</li>
+        <li>Ruhige Liste, viel Weißraum, eine dunkle Kennzahlen-Sektion</li>
+        <li>Gelber Marker unter „complexity“</li>
+        <li>Wirkung: sachlich-modern, Logo als Signet</li>
+      </ul>
+      <a class="btn" href="variante-c.html">Variante C öffnen</a>
+    </article>
+
+    <article class="card">
+      <p class="tag">Variante D</p>
+      <h2>Calm / Serif</h2>
+      <ul>
+        <li>Headlines in Playfair Display, Fließtext in Inter</li>
+        <li>Kursiv-Akzente greifen das <em>flow</em> aus dem Logo auf</li>
+        <li>Zahlen und Mikrolabels bleiben sans als Gegengewicht</li>
+        <li>Identisches Layout wie C – nur die Schrift unterscheidet sich</li>
+        <li>Wirkung: editorial, Logo gibt den Ton an</li>
+      </ul>
+      <a class="btn" href="variante-d.html">Variante D öffnen</a>
+    </article>
+  </div>
+
+  <p class="round">Runde 1 · Archiv</p>
+  <div class="cards">
+    <article class="card card--muted">
+      <p class="tag">Variante A</p>
+      <h2>Editorial Calm</h2>
+      <ul><li>Heller Header, Soft-Lilac-Sektion, sans durchgehend</li>
+      <li>Grundlage für C und D</li></ul>
+      <a class="btn btn--quiet" href="variante-a.html">Öffnen</a>
+    </article>
+    <article class="card card--muted">
+      <p class="tag">Variante B</p>
+      <h2>Bold Contrast</h2>
+      <ul><li>Dunkler Hero, gelbe Kennzahlen-Sektion, Karten</li>
+      <li>Lieferte dunklen Header und Wortmarke</li></ul>
+      <a class="btn btn--quiet" href="variante-b.html">Öffnen</a>
+    </article>
+  </div>
+
+  <div class="swatches">
+    <div class="sw" style="background:#202020;color:#fff">CARBON</div>
+    <div class="sw" style="background:#333533;color:#fff">GRAPHITE</div>
+    <div class="sw" style="background:#FFD300;color:#202020">SIGNATURE</div>
+    <div class="sw" style="background:#FFEE32;color:#202020">BRIGHT</div>
+    <div class="sw" style="background:#D6D6D6;color:#202020">SOFT GREY</div>
+    <div class="sw" style="background:#F6EEFD;color:#202020">SOFT LILAC</div>
+    <div class="sw" style="background:#FFFFFF;color:#202020">WHITE</div>
+  </div>
+
+  <div class="logo-note">
+    <img src="../Assets/Logo.jpeg" alt="Logo True Flow Strategy">
+    <p><strong>Logo-Analyse:</strong> Hintergrund #323532 entspricht Graphite, der Ring #FFEE33
+    entspricht Bright Yellow, die Schrift #F6EEFC entspricht Soft Lilac. Die Wortmarke im Header
+    ist typografisch nachgebaut (Playfair Display als Annäherung), weil die JPEG-Datei weder
+    transparent noch skalierbar ist.</p>
+  </div>
+
+  <p class="note">Hinweis: Alle Inhalte außer den Briefing-Texten sind Platzhalter und im Quellcode
+  als solche markiert. Keine erfundenen Kundenreferenzen oder Ergebniszahlen. Schriften werden im
+  Prototyp vom CDN geladen, in der Produktion lokal gehostet.</p>
+</div>
+</body>
+</html>

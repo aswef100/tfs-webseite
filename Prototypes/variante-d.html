@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True Flow Strategy – Variante D: Calm / Serif</title>
+<meta name="robots" content="noindex">
+<!-- PROTOTYP: Schriften vom CDN, Produktion = lokal gehostet (Roadmap 1.6).
+     Playfair Display traegt hier Wortmarke UND Headlines – abgeleitet aus dem Logo. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   TOKENS – Soft Lilac nur noch als Textton auf Dunkelflächen
+   (= die Verwendung im Logo), nicht mehr als Sektionshintergrund.
+   =================================================================== */
+:root{
+  --carbon:#202020;
+  --graphite:#333533;
+  --yellow:#FFD300;
+  --yellow-bright:#FFEE32;   /* Logo-Gelb */
+  --grey-soft:#D6D6D6;
+  --lilac:#F6EEFD;           /* Logo-Schriftfarbe */
+  --white:#FFFFFF;
+
+  --ink:var(--carbon);
+  --ink-muted:#6B6D6B;
+  --rule:var(--grey-soft);
+  --surface-quiet:#F3F3F1;   /* abgeleitet: Graphite 4% auf Weiß, ersetzt Soft Lilac */
+  --on-dark:var(--lilac);
+  --on-dark-muted:#A9A7AE;
+
+  --font-display:"Playfair Display",Georgia,serif;  /* Headlines, aus dem Logo abgeleitet */
+  --font-body:"Inter",system-ui,sans-serif;
+  --font-mark:"Playfair Display",Georgia,serif;     /* Wortmarke */
+  --font-ui:"Space Grotesk",system-ui,sans-serif;   /* Zahlen, Labels, Mikrotypografie */
+
+  --step--1:clamp(.82rem,.8rem + .1vw,.9rem);
+  --step-0:clamp(1rem,.97rem + .15vw,1.08rem);
+  --step-1:clamp(1.15rem,1.08rem + .35vw,1.35rem);
+  --step-2:clamp(1.45rem,1.3rem + .7vw,1.9rem);
+  --step-3:clamp(1.9rem,1.6rem + 1.4vw,2.9rem);
+  --step-4:clamp(2.4rem,1.8rem + 2.8vw,4.4rem);
+  --step-5:clamp(3rem,1.9rem + 5.2vw,7rem);
+
+  --s-1:.5rem; --s-2:1rem; --s-3:1.5rem; --s-4:2rem;
+  --s-5:3rem;  --s-6:4.5rem; --s-7:7rem; --s-8:10rem;
+  --gutter:clamp(1.25rem,5vw,6rem);
+  --maxw:1440px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--font-body);
+  font-size:var(--step-0);line-height:1.65;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;line-height:1.08;
+  letter-spacing:-.012em;margin:0;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:500}   /* Kursiv-Akzent wie „flow“ im Logo */
+
+.shell{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s-4)}
+.band{padding-block:var(--s-7)}
+.band--quiet{background:var(--surface-quiet)}
+.band--dark{background:var(--carbon);color:var(--on-dark)}
+
+.eyebrow{font-family:var(--font-body);font-size:var(--step--1);font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);
+  display:flex;align-items:center;gap:.7rem;margin:0 0 var(--s-3)}
+.eyebrow::before{content:"";width:9px;height:9px;background:var(--yellow);flex:none}
+.band--dark .eyebrow{color:var(--on-dark-muted)}
+.lede{font-size:var(--step-1);color:var(--graphite);max-width:46ch}
+.band--dark .lede{color:var(--on-dark-muted)}
+.mark{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 94%,transparent 94%);
+  padding-inline:.06em}
+
+/* ===================================================================
+   HEADER – dunkel (aus Variante B übernommen)
+   Wortmarke typografisch aus dem Logo abgeleitet:
+   Ring in Bright Yellow, Schrift in Soft Lilac, Serif mit kursivem „flow“.
+   PLATZHALTER bis Vektordatei vorliegt (Roadmap 0.1).
+   =================================================================== */
+.site-header{position:sticky;top:0;z-index:50;background:var(--graphite);color:var(--lilac)}
+.site-header__inner{max-width:var(--maxw);margin-inline:auto;
+  padding:var(--s-3) var(--gutter);display:flex;align-items:center;
+  justify-content:space-between;gap:var(--s-4)}
+.wordmark{display:flex;align-items:center;gap:.75rem}
+.wordmark__ring{width:30px;height:30px;border:1.5px solid var(--yellow-bright);
+  border-radius:50%;flex:none;transition:transform .6s var(--ease)}
+.wordmark:hover .wordmark__ring{transform:rotate(90deg) scale(1.06)}
+.wordmark__text{font-family:var(--font-mark);font-size:1.22rem;font-weight:700;
+  letter-spacing:.005em;line-height:1;color:var(--lilac)}
+.wordmark__text em{font-style:italic;font-weight:500}
+.wordmark__text small{font-weight:500;font-size:.78em}
+
+.nav{display:flex;align-items:center;gap:var(--s-4)}
+.nav a{font-size:var(--step--1);font-weight:500;position:relative;padding-block:.35rem;color:var(--lilac)}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;
+  background:var(--yellow);transition:right .4s var(--ease)}
+.nav a:hover::after{right:0}
+
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-body);
+  font-size:var(--step--1);font-weight:600;padding:.8rem 1.4rem;border:1px solid transparent;
+  transition:transform .4s var(--ease),background .3s,color .3s,border-color .3s}
+.btn--primary{background:var(--yellow);color:var(--carbon)}
+.btn--primary:hover{background:var(--yellow-bright);transform:translateY(-2px)}
+.btn--ghost{border-color:var(--rule);color:var(--ink)}
+.btn--ghost:hover{border-color:var(--carbon);transform:translateY(-2px)}
+.btn__arrow{transition:transform .4s var(--ease)}
+.btn:hover .btn__arrow{transform:translateX(4px)}
+.burger{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
+.burger span{display:block;width:22px;height:1.5px;background:var(--lilac);margin:4px 0}
+
+/* HERO */
+.hero{padding-block:var(--s-8) var(--s-7);overflow:hidden}
+.hero__text{grid-column:1/span 7}
+.hero__visual{grid-column:8/span 5;align-self:center}
+.hero h1{font-size:var(--step-5);margin-bottom:var(--s-4)}
+.hero__sub{font-family:var(--font-display);font-size:var(--step-2);font-weight:400;
+  line-height:1.35;letter-spacing:-.005em;color:var(--graphite);max-width:34ch;margin:0 0 var(--s-3)}
+.hero__body{max-width:48ch;color:var(--graphite);margin:0 0 var(--s-5)}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.flowline{width:100%;height:auto}
+.flowline path{fill:none;stroke:var(--grey-soft);stroke-width:1.1}
+.flowline .accent{stroke:var(--yellow);stroke-width:2.2}
+.flowline circle{fill:none;stroke:var(--yellow-bright);stroke-width:1.4}
+@media (prefers-reduced-motion:no-preference){
+  .flowline path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s var(--ease) forwards}
+  .flowline path:nth-of-type(2){animation-delay:.12s}
+  .flowline path:nth-of-type(3){animation-delay:.24s}
+  .flowline path:nth-of-type(4){animation-delay:.36s}
+  .flowline path:nth-of-type(5){animation-delay:.48s}
+  .flowline path:nth-of-type(6){animation-delay:.6s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+
+/* CHALLENGE */
+.challenge__head{grid-column:1/span 5;position:sticky;top:7rem;align-self:start}
+.challenge__head h2{font-size:var(--step-4);margin-bottom:var(--s-3)}
+.challenge__list{grid-column:7/span 6;margin:0;padding:0;list-style:none}
+.challenge__list li{display:flex;gap:var(--s-3);align-items:baseline;padding-block:var(--s-3);
+  border-top:1px solid var(--rule);transition:padding-left .4s var(--ease)}
+.challenge__list li:last-child{border-bottom:1px solid var(--rule)}
+.challenge__list li:hover{padding-left:.6rem}
+.challenge__list .idx{font-family:var(--font-ui);font-size:var(--step--1);
+  font-weight:500;color:var(--ink-muted);flex:none;width:2ch}
+.challenge__list .txt{font-family:var(--font-display);font-size:var(--step-1);
+  font-weight:400;line-height:1.45;letter-spacing:-.005em}
+
+/* EXPERTISE */
+.expertise__head{grid-column:1/span 12;margin-bottom:var(--s-5)}
+.expertise__head h2{font-size:var(--step-4);max-width:24ch}
+.field{grid-column:span 12;display:grid;grid-template-columns:7rem 1fr 3rem;gap:var(--s-3);
+  align-items:start;padding-block:var(--s-4);border-top:1px solid var(--rule);
+  transition:background .4s var(--ease)}
+.field:last-of-type{border-bottom:1px solid var(--rule)}
+.field:hover{background:var(--surface-quiet)}
+.field__no{font-family:var(--font-ui);font-size:var(--step-2);font-weight:500;
+  color:var(--ink-muted);line-height:1}
+.field h3{font-size:var(--step-2);margin-bottom:var(--s-2);max-width:26ch}
+.field p{margin:0;color:var(--graphite);max-width:60ch}
+.field__arrow{justify-self:end;align-self:center;font-size:1.4rem;color:var(--ink-muted);
+  transition:transform .4s var(--ease),color .3s}
+.field:hover .field__arrow{transform:translateX(6px);color:var(--carbon)}
+
+/* IMPACT */
+.impact__head{grid-column:1/span 12;margin-bottom:var(--s-5)}
+.impact__head h2{font-size:var(--step-3);max-width:28ch}
+.stat{grid-column:span 4}
+.stat dt{font-family:var(--font-display);font-size:var(--step-5);font-weight:700;
+  line-height:.95;letter-spacing:-.02em;margin-bottom:var(--s-2)}
+.stat dd{margin:0;padding-top:var(--s-2);border-top:2px solid var(--yellow);
+  font-size:var(--step-0);color:var(--on-dark-muted);max-width:22ch}
+
+/* CLOSING + FOOTER */
+.closing{padding-block:var(--s-8)}
+.closing__inner{grid-column:1/span 9}
+.closing h2{font-size:var(--step-5);margin-bottom:var(--s-4)}
+.site-footer{background:var(--graphite);color:var(--on-dark-muted);padding-block:var(--s-5)}
+.site-footer__inner{display:flex;flex-wrap:wrap;gap:var(--s-3);justify-content:space-between;
+  align-items:center;font-size:var(--step--1)}
+.site-footer a:hover{color:var(--yellow-bright)}
+.site-footer nav{display:flex;gap:var(--s-3);flex-wrap:wrap}
+
+@media (max-width:980px){
+  .nav{display:none}.burger{display:block}
+  .hero__text,.hero__visual,.challenge__head,.challenge__list,.closing__inner{grid-column:1/-1}
+  .hero__visual{margin-top:var(--s-5)}
+  .challenge__head{position:static}
+  .stat{grid-column:span 12}
+  .field{grid-template-columns:3.5rem 1fr 2rem}
+  .band,.closing{padding-block:var(--s-6)}
+  .hero{padding-block:var(--s-6) var(--s-5)}
+}
+.proto-flag{position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--graphite);
+  color:var(--lilac);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  text-align:center;padding:.45rem;font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="wordmark" href="#">
+      <span class="wordmark__ring" aria-hidden="true"></span>
+      <span class="wordmark__text">True <em>flow</em> <small>strategy</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#">Leistungen</a><a href="#">Referenzen</a><a href="#">Insights</a><a href="#">Über mich</a>
+      <a class="btn btn--primary" href="#">Kontakt</a>
+    </nav>
+    <button class="burger" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shell grid">
+      <div class="hero__text">
+        <p class="eyebrow">Strategisches Prozessmanagement</p>
+        <h1>Turning complexity into <em class="mark">clarity.</em></h1>
+        <p class="hero__sub">Strategisches Prozessmanagement für Organisationen im Wachstum und in Transformation.</p>
+        <p class="hero__body">Ich unterstütze Unternehmen dabei, ihre Prozesslandschaften zu strukturieren, steuerbar zu machen und als wirksames Fundament für Wachstum und Transformation zu etablieren.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#">Zusammenarbeit entdecken <span class="btn__arrow">&rarr;</span></a>
+          <a class="btn btn--ghost" href="#">Mehr über meinen Ansatz</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <!-- Kreis aus dem Logo als wiederkehrendes Element -->
+        <svg class="flowline" viewBox="0 0 420 320" role="img" aria-label="Verschlungene Linien ordnen sich zu parallelen Bahnen">
+          <circle cx="262" cy="160" r="104"/>
+          <path d="M8 44 C 70 120, 40 20, 110 96 S 190 140, 262 92 L 412 92"/>
+          <path d="M8 96 C 90 30, 60 160, 140 128 S 200 96, 262 124 L 412 124"/>
+          <path class="accent" d="M8 150 C 60 210, 120 70, 168 160 S 220 176, 262 156 L 412 156"/>
+          <path d="M8 206 C 100 150, 50 260, 150 200 S 210 200, 262 188 L 412 188"/>
+          <path d="M8 262 C 80 300, 110 180, 180 244 S 220 236, 262 220 L 412 220"/>
+          <path d="M8 304 C 120 250, 90 320, 200 276 S 230 262, 262 252 L 412 252"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--quiet">
+    <div class="shell grid">
+      <div class="challenge__head">
+        <p class="eyebrow">The Challenge</p>
+        <h2>Viele Prozesse.<br><em>Wenig Orientierung.</em></h2>
+        <p class="lede">Prozesslandschaften wachsen mit der Organisation – ihre Steuerbarkeit wächst selten mit.</p>
+      </div>
+      <ul class="challenge__list">
+        <li><span class="idx">01</span><span class="txt">Historisch gewachsene Prozesslandschaften</span></li>
+        <li><span class="idx">02</span><span class="txt">Fehlende End-to-End-Transparenz</span></li>
+        <li><span class="idx">03</span><span class="txt">Unklare Verantwortlichkeiten</span></li>
+        <li><span class="idx">04</span><span class="txt">Prozessmanagement ohne steuernde Wirkung</span></li>
+        <li><span class="idx">05</span><span class="txt">Fehlende Grundlagen für Transformation und Automatisierung</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell grid">
+      <div class="expertise__head">
+        <p class="eyebrow">Expertise</p>
+        <h2>Vier Felder, in denen Prozessarbeit <em>strategisch wirksam</em> wird.</h2>
+      </div>
+      <!-- PLATZHALTER: Beschreibungstexte noch nicht final -->
+      <a class="field" href="#"><span class="field__no">01</span><span>
+        <h3>BPM Strategy &amp; Architecture</h3>
+        <p>Aufbau einer tragfähigen Prozessarchitektur und einer BPM-Strategie, die sich an Geschäftszielen ausrichtet statt an Werkzeugen.</p>
+      </span><span class="field__arrow">&rarr;</span></a>
+      <a class="field" href="#"><span class="field__no">02</span><span>
+        <h3>Governance &amp; Process Ownership</h3>
+        <p>Klare Rollen, Entscheidungswege und Verantwortlichkeiten, damit Prozessmanagement verbindlich wird und nicht als Dokumentation endet.</p>
+      </span><span class="field__arrow">&rarr;</span></a>
+      <a class="field" href="#"><span class="field__no">03</span><span>
+        <h3>Process-led Transformation</h3>
+        <p>Transformationsvorhaben vom Prozess her denken – als belastbare Grundlage für Digitalisierung, Automatisierung und Reorganisation.</p>
+      </span><span class="field__arrow">&rarr;</span></a>
+      <a class="field" href="#"><span class="field__no">04</span><span>
+        <h3>Process Excellence &amp; Optimization</h3>
+        <p>Prozesse messbar verbessern: Transparenz schaffen, Engstellen lösen, Wirksamkeit dauerhaft nachweisen.</p>
+      </span><span class="field__arrow">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section class="band band--dark">
+    <div class="shell grid">
+      <div class="impact__head">
+        <p class="eyebrow">Experience &amp; Impact</p>
+        <h2>Beratung, die sich an Wirkung messen lässt.</h2>
+      </div>
+      <dl class="stat"><dt>15+</dt><dd>beratene Organisationen</dd></dl>
+      <dl class="stat"><dt>200+</dt><dd>strukturierte und weiterentwickelte Prozesse</dd></dl>
+      <dl class="stat"><dt>6+</dt><dd>Jahre Beratungserfahrung</dd></dl>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="shell grid">
+      <div class="closing__inner">
+        <p class="eyebrow">Kontakt</p>
+        <h2>What&rsquo;s your<br><em>next step?</em></h2>
+        <p class="lede" style="margin-bottom:var(--s-5)">Ein erstes Gespräch klärt meist schneller als ein Konzept, wo Ihre Prozesslandschaft wirklich steht.</p>
+        <a class="btn btn--primary" href="#">Erstgespräch vereinbaren <span class="btn__arrow">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <span>&copy; 2026 True Flow Strategy &middot; Asja Wefelnberg</span>
+    <nav><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">LinkedIn</a></nav>
+  </div>
+</footer>
+
+<div class="proto-flag">Prototyp · Variante D „Calm / Serif“ · Platzhalterinhalte</div>
+<script>
+document.querySelector('.burger').addEventListener('click',function(){
+  var n=document.querySelector('.nav');
+  n.style.display=n.style.display==='flex'?'':'flex';
+  n.style.position='absolute';n.style.top='100%';n.style.left='0';n.style.right='0';
+  n.style.flexDirection='column';n.style.alignItems='flex-start';
+  n.style.background='#333533';n.style.padding='1.5rem';
+});
+</script>
+</body>
+</html>
