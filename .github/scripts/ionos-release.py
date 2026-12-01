@@ -23,6 +23,14 @@ ASSET = re.compile(r"(?:[a-z][a-z0-9-]*\.(?:css|js)|media/(?:[A-Za-z0-9_-]+\.(?:
 CSS_URL = re.compile(r"""url\(\s*['"]?([^\s'")]+)['"]?\s*\)""")
 TAG = re.compile(r"v\d+\.\d+\.\d+")
 SHA = re.compile(r"[0-9a-f]{40}")
+CACHE_HEADERS = b"""
+<IfModule mod_headers.c>
+  <FilesMatch "\\.(html|css|js|pdf)$">
+    Header always set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+"""
+VERSIONED = (".css", ".js", ".pdf")
 
 
 def require(condition, message):
@@ -78,7 +86,18 @@ class Page(HTMLParser):
 
 
 def local_path(reference, parent):
-    return posixpath.normpath(posixpath.join(posixpath.dirname(parent), reference.lstrip("/") if reference.startswith("/") else reference))
+    if reference.startswith("/"):
+        return posixpath.normpath(reference.lstrip("/"))
+    return posixpath.normpath(posixpath.join(posixpath.dirname(parent), reference))
+
+
+def content_version(data):
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def index_settings_unchanged(current, candidate):
+    return (canonical_text(current).removesuffix(CACHE_HEADERS)
+            == canonical_text(candidate).removesuffix(CACHE_HEADERS))
 
 
 def validate(files):
@@ -86,12 +105,17 @@ def validate(files):
     require(required <= files.keys(), "Pflichtdateien fehlen in Production.")
     require(all(files.values()), "Leere Datei in Production.")
     parsed = {name: Page(files[name]) for name in PAGES}
+    managed_cache = canonical_text(files[".htaccess"]).endswith(CACHE_HEADERS)
 
     def asset(reference, parent):
         require(not reference.startswith("//") and not re.match(r"[a-zA-Z][\w+.-]*:", reference),
                 f"Automatisch geladene externe Ressource in {parent}.")
-        name = local_path(reference, parent)
+        path, separator, query = reference.partition("?")
+        name = local_path(path, parent)
         require(ASSET.fullmatch(name) and name in files, f"Unzulässige oder fehlende Ressource in {parent}: {name}")
+        if separator or (managed_cache and name.endswith(VERSIONED)):
+            require(name.endswith(VERSIONED) and query == "v=" + content_version(files[name]),
+                    f"Fehlende oder falsche Dateiversion in {parent}: {name}")
         if name in required:
             return
         required.add(name)
@@ -118,7 +142,7 @@ def validate(files):
             if target in parsed:
                 require(not separator or anchor in parsed[target].anchors, f"Defekte Sprungmarke in {name}: {link}")
             else:
-                asset(target, name)
+                asset(link, name)
     require(files.keys() == required, "Production enthält unreferenzierte oder nicht freigegebene Dateien.")
     guide = "media/BPM_Fast_Track_Management_Guide.pdf"
     require(guide in files and files[guide].startswith(b"%PDF-"), "Management Guide fehlt oder ist kein PDF.")
@@ -133,10 +157,12 @@ def validate(files):
 
 
 def release():
-    tag, sha = setting("RELEASE_TAG"), setting("RELEASE_SHA")
-    require(TAG.fullmatch(tag) and SHA.fullmatch(sha), "Tag oder vollständige Commit-SHA hat ungültiges Format.")
-    resolved = git("rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}").decode().strip()
-    require(resolved == sha, "Tag und Commit-SHA stimmen nicht überein.")
+    tag = setting("RELEASE_TAG")
+    require(TAG.fullmatch(tag), "Ungültiges Release-Tag-Format.")
+    tag_id = git("rev-parse", "--verify", f"refs/tags/{tag}^{{tag}}").decode().strip()
+    require(SHA.fullmatch(tag_id), "Annotierter Tag konnte nicht fixiert werden.")
+    sha = git("rev-parse", "--verify", f"{tag_id}^{{commit}}").decode().strip()
+    require(SHA.fullmatch(sha), "Release-Commit konnte nicht fixiert werden.")
     result = {}
     for entry in git("ls-tree", "-r", "-z", sha, "--", "Production").split(b"\0"):
         if not entry:
@@ -157,7 +183,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def live(path, expected=200):
+def live(path, expected=200, require_cache=False):
     url = DOMAIN + "/" + path
     opener = urllib.request.build_opener(NoRedirect)
     request = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
@@ -167,6 +193,11 @@ def live(path, expected=200):
         response = error
     with response:
         require(response.code == expected, f"Unerwarteter HTTPS-Status für /{path}: {response.code}")
+        if require_cache:
+            directives = {part.strip().lower() for header in response.headers.get_all("Cache-Control", [])
+                          for part in header.split(",")}
+            require({"no-cache", "must-revalidate"} <= directives,
+                    f"Cache-Header fehlen für /{path}.")
         return response.read(50_000_001), response.headers.get_all("X-Robots-Tag", [])
 
 
@@ -212,9 +243,10 @@ def ensure_directory(sftp, directory, root):
 
 
 def publish(sftp, root, files, parsed):
-    for name in (".htaccess", "robots.txt"):
-        require(canonical_text(remote_bytes(sftp, name)) == canonical_text(files[name]),
-                f"Upload gestoppt: {name} unterscheidet sich von der Live-Fassung.")
+    require(index_settings_unchanged(remote_bytes(sftp, ".htaccess"), files[".htaccess"]),
+            "Upload gestoppt: .htaccess unterscheidet sich außerhalb der verwalteten Cache-Regel.")
+    require(canonical_text(remote_bytes(sftp, "robots.txt")) == canonical_text(files["robots.txt"]),
+            "Upload gestoppt: robots.txt unterscheidet sich von der Live-Fassung.")
     current, _ = live("")
     require(canonical_text(current) == canonical_text(remote_bytes(sftp, "index.html")),
             "SFTP-Ziel und öffentliche Startseite stimmen nicht überein.")
@@ -247,24 +279,28 @@ def publish(sftp, root, files, parsed):
             sftp.rename(temporary, name)
         else:
             sftp.posix_rename(temporary, name)
+    managed_cache = canonical_text(files[".htaccess"]).endswith(CACHE_HEADERS)
     for name in PAGES:
-        body, headers = live("" if name == "index.html" else name)
+        body, headers = live("" if name == "index.html" else name, require_cache=managed_cache)
         require(canonical_text(body) == canonical_text(files[name]) and headers == robots_headers[name],
                 f"Live-Prüfung fehlgeschlagen: {name}")
-    for name in ("robots.txt", "sitemap.xml", "media/BPM_Fast_Track_Management_Guide.pdf"):
+    for name in ("robots.txt", "sitemap.xml"):
         require(canonical_text(live(name)[0]) == canonical_text(files[name]), f"Live-Prüfung fehlgeschlagen: {name}")
+    guide = "media/BPM_Fast_Track_Management_Guide.pdf"
+    for name, data in files.items():
+        if (managed_cache and name.endswith(VERSIONED)) or name == guide:
+            url = f"{name}?v={content_version(data)}" if managed_cache else name
+            require(live(url, require_cache=managed_cache)[0] == data, f"Live-Ressource weicht ab: {name}")
     require(canonical_text(live(f"fehlt/{uuid.uuid4().hex}", 404)[0]) == canonical_text(files["404.html"]),
             "Live-Prüfung fehlgeschlagen: 404-Seite.")
     print("Release übertragen. HTTPS, Seiteninhalte, Robots-Header, Sitemap, PDF und 404 geprüft.")
 
 
 def run(operation):
-    require(operation in ("connection", "validate", "deploy"), "Ungültiger Betriebsmodus.")
-    if operation != "connection":
+    require(operation in ("connection", "deploy"), "Ungültiger Betriebsmodus.")
+    if operation == "deploy":
         files = release()
         parsed = validate(files)
-    if operation == "validate":
-        return
 
     import paramiko
 

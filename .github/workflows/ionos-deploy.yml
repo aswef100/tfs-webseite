@@ -4,18 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: Verbindung testen, Release prüfen oder veröffentlichen
+        description: Verbindung testen oder Release prüfen und veröffentlichen
         type: choice
-        options: [connection, validate, deploy]
+        options: [connection, deploy]
         default: connection
         required: true
       release_tag:
-        description: Freigegebener Tag (z. B. v1.1.0), bei connection leer lassen
+        description: Freigegebener Tag (z. B. v1.2.0), bei connection leer lassen
         type: string
-      release_sha:
-        description: Vollständige Commit-SHA des Tags, bei connection leer lassen
-        type: string
-
 permissions:
   contents: read
 
@@ -26,32 +22,23 @@ concurrency:
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
-    environment: ${{ inputs.operation == 'validate' && 'release-validation' || 'ionos-production' }}
+    environment: ionos-production
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Workflowcode und Release-Tags auschecken
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0, Node.js 24
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Produktionsdateien prüfen
-        if: inputs.operation != 'connection'
-        env:
-          RELEASE_TAG: ${{ inputs.release_tag }}
-          RELEASE_SHA: ${{ inputs.release_sha }}
-        run: python3 .github/scripts/ionos-release.py validate
       - name: SFTP-Client installieren
-        if: inputs.operation != 'validate'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends python3-paramiko
       - name: Verbindung und Zielverzeichnis prüfen oder veröffentlichen
-        if: inputs.operation != 'validate'
         env:
           OPERATION: ${{ inputs.operation }}
           RELEASE_TAG: ${{ inputs.release_tag }}
-          RELEASE_SHA: ${{ inputs.release_sha }}
           IONOS_SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
           IONOS_SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
           IONOS_SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
