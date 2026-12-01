@@ -1,0 +1,61 @@
+name: True Flow Strategy – IONOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Verbindung testen, Release prüfen oder veröffentlichen
+        type: choice
+        options: [connection, validate, deploy]
+        default: connection
+        required: true
+      release_tag:
+        description: Freigegebener Tag (z. B. v1.1.0), bei connection leer lassen
+        type: string
+      release_sha:
+        description: Vollständige Commit-SHA des Tags, bei connection leer lassen
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: true-flow-strategy-ionos-production
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    environment: ${{ inputs.operation == 'validate' && 'release-validation' || 'ionos-production' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Workflowcode und Release-Tags auschecken
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Produktionsdateien prüfen
+        if: inputs.operation != 'connection'
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_SHA: ${{ inputs.release_sha }}
+        run: python3 .github/scripts/ionos-release.py validate
+      - name: SFTP-Client installieren
+        if: inputs.operation != 'validate'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-paramiko
+      - name: Verbindung und Zielverzeichnis prüfen oder veröffentlichen
+        if: inputs.operation != 'validate'
+        env:
+          OPERATION: ${{ inputs.operation }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_SHA: ${{ inputs.release_sha }}
+          IONOS_SFTP_HOST: ${{ secrets.IONOS_SFTP_HOST }}
+          IONOS_SFTP_USER: ${{ secrets.IONOS_SFTP_USER }}
+          IONOS_SFTP_PASSWORD: ${{ secrets.IONOS_SFTP_PASSWORD }}
+          IONOS_SFTP_KNOWN_HOSTS: ${{ secrets.IONOS_SFTP_KNOWN_HOSTS }}
+          IONOS_SFTP_DIR: ${{ vars.IONOS_SFTP_DIR }}
+          IONOS_SFTP_EXPECTED_DIR: ${{ vars.IONOS_SFTP_EXPECTED_DIR }}
+        run: /usr/bin/python3 .github/scripts/ionos-release.py "$OPERATION"
