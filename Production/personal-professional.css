@@ -75,11 +75,39 @@
 }
 .home-offering h3{font-size:var(--step-2);overflow-wrap:anywhere}
 .home-offering__description{margin:.45rem 0 .85rem;color:var(--graphite);max-width:42ch;text-wrap:pretty}
-.home-offering a{
+.home-offering__cta{
   margin-top:auto;border-bottom:1px solid var(--yellow);
   font:600 var(--step--1)/1.55 var(--font-ui)
 }
-.home-offering a:hover{color:var(--ink-muted)}
+.home-offering:focus-visible{outline:2px solid var(--carbon);outline-offset:4px}
 @media(max-width:700px){
   .home-offerings__grid{grid-template-columns:minmax(0,1fr);gap:1.3rem}
+}
+
+.home-offering__cta{position:relative}
+.home-offering__cta span{display:inline-block}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .home-offering__cta span{transition:transform 300ms ease}
+  .home-offering__cta::after{
+    content:"";position:absolute;inset:auto 0 -1px;height:1px;background:var(--yellow);
+    transform:scaleX(1);transform-origin:left center;transition:transform 300ms ease;
+  }
+  .home-offering:is(:hover,:focus-visible) .home-offering__cta span{transform:translateX(5px)}
+  .home-offering:is(:hover,:focus-visible) .home-offering__cta::after{transform:scaleX(1.13)}
+
+  .offering-motif__step{fill:currentColor;fill-opacity:0;transition:fill-opacity 240ms ease}
+  .home-offering--consulting{--motif-highlight:.2}
+  .home-offering--training{--motif-highlight:.16}
+  .home-offering:is(:hover,:focus-visible) .offering-motif__step{
+    fill-opacity:var(--motif-highlight);transition-delay:var(--motif-delay,0ms);
+  }
+  .offering-motif__step--2{--motif-delay:45ms}
+  .offering-motif__step--3{--motif-delay:90ms}
+  .offering-motif__step--4{--motif-delay:135ms}
+
+  .offering-motif__circle{transform-box:fill-box;transform-origin:center;transition:transform 340ms ease}
+  .home-offering:is(:hover,:focus-visible) .offering-motif__circle--1{transform:translateY(3px)}
+  .home-offering:is(:hover,:focus-visible) .offering-motif__circle--2{transform:translate(2px,-1px)}
+  .home-offering:is(:hover,:focus-visible) .offering-motif__circle--3{transform:translate(-2px,-1px)}
+  .home-offering:is(:hover,:focus-visible) .offering-motif__circle--4{transform:scale(1.2)}
 }

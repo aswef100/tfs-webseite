@@ -3,3 +3,9 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow"
 </IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js|pdf)$">
+    Header always set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
