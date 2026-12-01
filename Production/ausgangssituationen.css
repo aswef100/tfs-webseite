@@ -1,0 +1,67 @@
+.situations{
+  scroll-margin-top:7rem;
+  padding-block:clamp(2.75rem,5vw,5rem);
+}
+.situations__intro h2{
+  font-size:clamp(1.85rem,1.4rem + 1.2vw,2.75rem);
+  line-height:1.12;
+  text-wrap:balance;
+}
+.situations__intro > h2 ~ p{
+  max-width:60ch;
+  margin:.8rem 0 0;
+}
+.situations__list{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.situations__item h3{
+  font-size:clamp(1.12rem,1rem + .36vw,1.4rem);
+  line-height:1.25;
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+.situations__item p{
+  font-size:var(--step--1);
+  line-height:1.55;
+  margin:.35rem 0 0;
+}
+.situations__no{
+  font:600 var(--step--1)/1.5 var(--font-ui);
+  font-variant-numeric:tabular-nums;
+}
+
+/* B · Dunkle redaktionelle Liste */
+.situations--b{
+  background:var(--carbon);
+  color:var(--white);
+}
+.situations--b .situations__inner{
+  display:grid;
+  grid-template-columns:minmax(0,4fr) minmax(0,7fr);
+  gap:clamp(1.7rem,6vw,6rem);
+}
+.situations--b .eyebrow{color:var(--lilac)}
+.situations--b .situations__intro > h2 ~ p{color:var(--lilac);max-width:37ch}
+.situations--b .situations__list{border-bottom:1px solid var(--rule-dark)}
+.situations--b .situations__item{
+  display:grid;
+  grid-template-columns:2.4rem minmax(0,1fr);
+  gap:clamp(.45rem,1.6vw,1.25rem);
+  align-items:baseline;
+  padding:.72rem 0 .85rem;
+  border-top:1px solid var(--rule-dark);
+}
+.situations--b .situations__item:first-child{border-top-color:var(--yellow)}
+.situations--b .situations__no{color:var(--yellow)}
+.situations--b .situations__item p{color:var(--lilac)}
+
+
+@media(max-width:800px){
+  .situations--b .situations__inner{grid-template-columns:minmax(0,1fr)}
+  .situations--b .situations__intro > h2 ~ p{max-width:60ch}
+}
+@media(max-width:520px){
+  .situations--b .situations__item{grid-template-columns:1.8rem minmax(0,1fr)}
+}

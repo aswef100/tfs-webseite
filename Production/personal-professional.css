@@ -1,0 +1,85 @@
+/* Ergänzungen für den eigenständigen Entwurf Personal & Professional */
+.variant{padding-bottom:0}
+.variant .grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+.variant .hero h1{font-size:clamp(2.35rem,1.2rem + 4vw,5.6rem)}
+.variant .hero__body{max-width:51ch}
+.variant .proto-flag{position:static}
+/* C – Personal & Professional */
+.variant--c .hero{position:relative;background:var(--surface-quiet);padding-block:clamp(2.25rem,5vw,5rem)}
+.variant--c .hero > .grid{align-items:center;position:relative}
+.variant--c .hero__text{position:relative;z-index:1}
+.variant--c .hero h1{font-size:var(--step-4);letter-spacing:-.035em}
+.variant--c .hero__portrait{grid-column:8/-1;min-width:0}
+.variant--c .about__photo{max-width:none}
+.variant--c .photo-ph{aspect-ratio:4/4.25;min-height:0;height:auto;display:grid;place-items:center;
+  background:var(--grey-soft);border:0;border-bottom:4px solid var(--yellow);color:var(--graphite)}
+.variant--c .hero__visual{position:absolute;right:var(--gutter);bottom:-3rem;width:clamp(8rem,18vw,16rem);
+  margin:0;pointer-events:none;opacity:.85}
+.variant--c .flowline path{stroke:var(--ink-muted)}
+.variant--c .flowline .accent{stroke:var(--yellow)}
+.variant--c .about{padding-block:clamp(2.5rem,5vw,5rem)}
+.variant--c .about__text{grid-column:1/span 10;border-left:3px solid var(--yellow);padding-left:clamp(1rem,4vw,3rem)}
+.variant--c .about__text h2{font-size:clamp(2.3rem,4vw,4.25rem)}
+.variant--c .about__text p:not(.eyebrow){max-width:58ch}
+.variant--c .btn{border-radius:.3rem}
+.variant--c .field{padding-block:1.5rem}
+
+@media (max-width:980px){
+  .variant .hero > .grid{grid-template-columns:minmax(0,1fr)}
+  .variant--c .hero__portrait,.variant--c .about__text{grid-column:1/-1}
+  .variant--c .hero__portrait{width:min(100%,29rem)}
+  .variant--c .hero__visual{width:8rem;bottom:-1rem}
+  .variant .ch__list li,.variant .field{min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:440px){
+  .variant .cta-band__inner,.variant .site-footer__inner{flex-wrap:wrap}
+  .variant--c .hero__visual{right:var(--gutter);bottom:-.65rem;width:6rem}
+}
+@media (max-width:980px){
+  .variant .grid{column-gap:.65rem}
+}
+
+/* Beratungsschwerpunkte auf der Startseite */
+.variant--c .home-expertise{padding-block:clamp(2rem,3.4vw,2.85rem)}
+.variant--c .home-expertise .grid{row-gap:clamp(.65rem,1.2vw,1rem)}
+.variant--c .home-expertise .ex__head{margin-bottom:0}
+.variant--c .home-expertise .ex__head h2{
+  font-size:calc(var(--step-4) * .73);
+  max-width:34ch;
+}
+.variant--c .home-expertise .field{
+  grid-template-columns:2.1rem minmax(0,1fr);
+  column-gap:clamp(.65rem,1.4vw,1.25rem);
+  padding-block:clamp(.8rem,1.4vw,1.1rem);
+}
+.variant--c .home-expertise .field h3{text-wrap:balance}
+.home-expertise__cta{grid-column:1/-1;margin-top:.35rem}
+/* Leistungsspektrum zwischen Vorstellung und Ausgangssituationen */
+.home-offerings{background:var(--white);padding-block:clamp(1.8rem,4vw,3.35rem);border-top:1px solid var(--rule)}
+.home-offerings h2{font-size:var(--step-3);text-wrap:balance}
+.home-offerings__lead{max-width:62ch;margin:.65rem 0 1.25rem;color:var(--graphite)}
+.home-offerings .service-motifs{position:absolute;pointer-events:none}
+.home-offerings__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.35rem)}
+.home-offering{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.home-offering--consulting{--offering-bg:var(--yellow);--offering-ink:var(--carbon)}
+.home-offering--training{--offering-bg:var(--lilac);--offering-ink:var(--carbon)}
+.home-offering--moderation{--offering-bg:var(--graphite);--offering-ink:var(--lilac)}
+.home-offering__art{
+  display:grid;place-items:center;width:100%;height:clamp(4.8rem,8vw,6.25rem);
+  padding:.3rem .65rem;background:var(--offering-bg);color:var(--offering-ink)
+}
+.home-offering__art svg{height:100%;width:min(100%,10.25rem)}
+.home-offering__label{
+  margin:.9rem 0 .4rem;color:var(--ink-muted);
+  font:600 var(--step--1)/1.45 var(--font-ui);letter-spacing:.04em
+}
+.home-offering h3{font-size:var(--step-2);overflow-wrap:anywhere}
+.home-offering__description{margin:.45rem 0 .85rem;color:var(--graphite);max-width:42ch;text-wrap:pretty}
+.home-offering a{
+  margin-top:auto;border-bottom:1px solid var(--yellow);
+  font:600 var(--step--1)/1.55 var(--font-ui)
+}
+.home-offering a:hover{color:var(--ink-muted)}
+@media(max-width:700px){
+  .home-offerings__grid{grid-template-columns:minmax(0,1fr);gap:1.3rem}
+}

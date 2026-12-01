@@ -1,0 +1,46 @@
+.legal-copy {
+  max-inline-size: 70ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+
+.legal-copy h1 {
+  font-size: clamp(1.9rem, 1.1rem + 3vw, 3.5rem);
+  margin-block-end: var(--s-4);
+}
+
+.legal-copy h1::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-block-start: var(--s-3);
+  background: var(--yellow);
+}
+
+.legal-copy h2 {
+  font-size: var(--step-2);
+  margin-block: var(--s-5) var(--s-2);
+}
+
+.legal-copy p,
+.legal-copy ul {
+  margin-block: 0 var(--s-3);
+}
+
+.legal-copy ul {
+  padding-inline-start: 1.35em;
+}
+
+.legal-copy li + li {
+  margin-block-start: .3em;
+}
+
+.legal-copy a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.legal-copy a:hover {
+  text-decoration-color: var(--yellow);
+}

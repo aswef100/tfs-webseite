@@ -1,0 +1,28 @@
+/* Preserve the static SVG as the baseline, including without JavaScript. */
+.flowline.signature-flow path{
+  animation:none;
+  stroke-dasharray:none;
+  stroke-dashoffset:0;
+}
+.hero h1 .signature-highlight{
+  background-repeat:no-repeat;
+  background-size:var(--signature-highlight,0%) 100%;
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 .signature-highlight{background-size:100% 100%}
+}
+
+/* The strokes run from x=8 to x=412 inside the 420-unit viewBox. */
+@media(min-width:981px){
+  .variant--c .hero__visual .signature-flow{
+    --signature-stroke-width:min(var(--signature-menu-width,100%),100% + 1.75rem);
+    width:calc(var(--signature-stroke-width) * 420 / 404);
+    max-width:none;
+    margin-inline:calc(100% - var(--signature-stroke-width) * 412 / 404) 0;
+  }
+}
+@media(min-width:1280px){
+  .variant--c .hero__visual .signature-flow{
+    --signature-stroke-width:var(--signature-menu-width,100%);
+  }
+}
