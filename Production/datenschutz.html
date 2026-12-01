@@ -130,27 +130,42 @@ Telefon: <a href="tel:+4917684490878">+49 176 84490878</a></p>
 </main>
 <footer class="site-footer">
   <div class="shell">
-    <div class="site-footer__inner" style="align-items:flex-start;padding-bottom:var(--s-4)">
-      <div style="max-width:30ch">
-        <span class="wordmark__text" style="font-size:1.05rem">True <em>flow</em> <small>strategy</small></span>
-        <p style="margin:.6rem 0 0;font-size:var(--step--1)">Strategisches Business Process
-        Management &amp; Transformation</p>
-        <p style="margin:.3rem 0 0;font-family:var(--font-display);font-style:italic;
-        font-size:var(--step-1);color:var(--lilac)">Turning complexity into clarity.</p>
+    <div class="site-footer__layout">
+      <div class="site-footer__brand">
+        <span class="wordmark__text">True <em>flow</em> <small>strategy</small></span>
+        <p>Turning complexity into clarity.</p>
       </div>
-      <nav style="flex-direction:column;gap:.5rem">
-        <a href="leistungen.html">Leistungen</a><a href="referenzen.html">Referenzen</a>
-        <a href="ueber-mich.html">Über mich</a>
-        <a href="kontakt.html">Kontakt</a>
+      <nav class="site-footer__group" aria-labelledby="footer-navigation">
+        <h2 id="footer-navigation">Navigation</h2>
+        <ul>
+          <li><a href="index.html">Startseite</a></li>
+          <li><a href="leistungen.html">Leistungen</a></li>
+          <li><a href="referenzen.html">Referenzen</a></li>
+          <li><a href="ueber-mich.html">Über mich</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
       </nav>
-      <nav style="flex-direction:column;gap:.5rem">
-        <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
-        <a href="https://www.linkedin.com/in/asjawefelnberg/">LinkedIn</a>
-      </nav>
+      <div class="site-footer__group">
+        <h2>Kontakt</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/asjawefelnberg/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v6m4 0v-6m0 2a2 2 0 0 1 4 0v4"/><circle cx="8" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+            LinkedIn</a></li>
+          <li><a href="mailto:asja.wefelnberg@tf-strategy.de">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+            E-Mail</a></li>
+          <li><a href="https://calendly.com/asja-wefelnberg-tf-strategy/30min" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="15" rx="1"/><path d="M8 3.5v4m8-4v4M3.5 10h17m-12 5h2m3 0h2"/></svg>
+            Termin vereinbaren</a></li>
+          <li><span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 21h20M4 21V10l3-7 3 7v11m4 0V10l3-7 3 7v11M10 15l2-2 2 2M7 12v4m10-4v4m-6.5 5v-2a1.5 1.5 0 0 1 3 0v2"/></svg>
+            Köln, Deutschland</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="site-footer__inner" style="border-top:1px solid var(--rule-dark);padding-top:var(--s-3)">
-      <span>&copy; 2026 True Flow Strategy &middot; Asja Wefelnberg</span>
-      <span>Köln, Deutschland</span>
+    <div class="site-footer__closing">
+      <p><span>&copy; 2026 True Flow Strategy</span> &middot; <span>Proudly vibe-coded by Asja Wefelnberg</span></p>
+      <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><span aria-hidden="true">&middot;</span><a href="datenschutz.html">Datenschutz</a></nav>
     </div>
   </div>
 </footer>

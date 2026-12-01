@@ -47,3 +47,10 @@
   .home-testimonials__layout{grid-template-columns:minmax(0,1fr);gap:.25rem}
   .home-testimonials__mark{line-height:.8}
 }
+
+/* Vorschlag für die Zitate auf der Startseite */
+.variant--c #kundenstimmen .home-testimonial blockquote{
+  font-size:clamp(1.125rem,.76rem + 1.08vw,1.76rem);
+  line-height:1.55;
+  max-width:66ch;
+}

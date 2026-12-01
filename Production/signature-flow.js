@@ -39,8 +39,10 @@
     return fraction * fraction * (3 - 2 * fraction);
   }
 
+  const animationStart = 80;
+
   function draw(time) {
-    const left = ease(time, 80, 1880);
+    const left = ease(time, animationStart, 1880);
     const middle = ease(time, 340, 2370);
     const right = ease(time, 740, 2800);
     paths.forEach((path, index) => {
@@ -50,7 +52,7 @@
       });
       path.setAttribute('d', `M ${point.slice(0, 2).join(' ')} C ${point.slice(2, 8).join(' ')} S ${point.slice(8, 12).join(' ')} C ${point.slice(12).join(' ')}`);
     });
-    highlight.style.setProperty('--signature-highlight', `${100 * ease(time, 2150, 2820)}%`);
+    highlight.style.setProperty('--signature-highlight', `${100 * ease(time, animationStart, 2820)}%`);
   }
 
   let frame = null;
